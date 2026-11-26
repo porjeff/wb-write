@@ -1,0 +1,1607 @@
+{
+  "schema": 1,
+  "version": "4.14.0",
+  "definition": "「像真人」指写作方式：句子怎么走、语气怎么拿捏、有没有取舍与改口痕迹；不是指必须写某件具体的事。具体事件只是材料，写作方式才是这里的规则对象。",
+  "basis": "12 篇有真实朱雀结果的独立稿（低风险 5：0.0/0.0/0.0/0.18/0.186；高风险 7：1.0）+ 六版同稿分段响应。同一 doc 多版只算一个独立样本，六版仅用于敏感性分析。数据由 scripts/writing_style.py 本地计算，不含原文。 另参考公开检测原理与文体计量学来源（见 sources），全部改为汉字级读数并用同批 12 篇稿重新校准。 2026-11-18 追加 11 次真实检测：同一演练稿的 8 个变体（毛边剂量、引号格式、等长静态描写分离）+ 新题验证稿两版，用于校准支线规则与门禁。 2026-11-18 追加跨文体 6 次检测（电梯镜子调查体、快递柜三版、门禁卡两版已在上一批），用于检验支线规则能否迁移，并校准多版采样与质量门禁。",
+  "evidence_limit": "21 个单变量的低风险区间与高风险样本全部重叠，两个组合簇也重叠。所以本文件写的是按文体启停的编辑动作与证据等级，不是达标阈值，也不是过检公式。任何一项都不能单独预测分数。",
+  "categories": {
+    "zero_rule": "低风险组该指标恒为 0、高风险组出现非零：写成禁止项，改稿时压到 0。必要非充分。",
+    "tendency": "低风险组中位数方向一致：写成倾向项，只给方向与具体动作，不凑数字阈值。",
+    "watch": "方向不一致或证据不足：规则卡只显示读数，不作改稿目标，不据此否决稿子。"
+  },
+  "dimensions": {
+    "boilerplate": {
+      "label": "成品腔密度",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "zero_rule",
+      "low_range": "0-0",
+      "high_range": "0-2.42",
+      "edit_action": "把「进行优化／提供支撑／有效提升／赋能／闭环」换成谁做了什么、在哪一步、结果是什么；找不到具体主体就删掉整句。",
+      "conflicts_with_functions": [],
+      "note": "任何文体都不需要空转的公文套语；报告与学术里「实施／开展」若是术语性用法，按上下文保留，不整段删。"
+    },
+    "parallel": {
+      "label": "对称结构密度",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "zero_rule",
+      "low_range": "0-0",
+      "high_range": "0-6.21",
+      "low_median": 0.0,
+      "high_median": 4.53,
+      "edit_action": "把「不仅…而且」「一方面…另一方面」「不是…而是」拆成独立句，只留有依据的那一半；分号并列改成句号或删掉后一半。",
+      "conflicts_with_functions": [
+        "persuade",
+        "argue"
+      ],
+      "note": "演讲与观点文的排比是功能，禁用该动作。"
+    },
+    "degree_adv": {
+      "label": "程度副词密度",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0-0",
+      "high_range": "0-2.72",
+      "edit_action": "",
+      "conflicts_with_functions": [],
+      "note": "2026-11-25 外部研究显示英文 AI 文本副词可能更少；外部方向与旧假设冲突，降为观察项，不再作为禁止项或改稿硬目标。"
+    },
+    "para_open_template": {
+      "label": "段落模板开头",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "zero_rule",
+      "low_range": "0-0",
+      "high_range": "0-7.10",
+      "edit_action": "段落不要用「首先／其次／此外／总之／值得注意的是／由此可见」起头，用这一段实际的对象或动作开头。",
+      "conflicts_with_functions": [
+        "instruct",
+        "conclude"
+      ],
+      "note": "教程的步骤顺序词、报告的结论段是功能，按文体禁用。"
+    },
+    "connective": {
+      "label": "显式逻辑密度",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "tendency",
+      "low_range": "0-4.30",
+      "high_range": "0-3.11",
+      "low_median": 0.0,
+      "high_median": 1.24,
+      "edit_action": "删掉不承载推理的「所以／因此／换句话说／由此可见」；只保留真正有因果的那一个，让上下文自己接住。",
+      "conflicts_with_functions": [
+        "explain",
+        "instruct",
+        "argue",
+        "cite"
+      ],
+      "note": "教程、说明、论证、学术的连接词是功能，禁用该动作。"
+    },
+    "de_density": {
+      "label": "的字密度",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "tendency",
+      "low_range": "1.69-2.58",
+      "high_range": "1.96-3.21",
+      "low_median": 2.5,
+      "high_median": 2.79,
+      "edit_action": "把「A 的 B 的 C」串改成动词句或拆成两句；不为了降密度删掉必要的限定语。",
+      "conflicts_with_functions": [
+        "define"
+      ],
+      "note": "定义中的多重限定不能删；引用标注本身不是「的」字串。"
+    },
+    "sent_len_cv": {
+      "label": "句长参差",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "0.45-0.64",
+      "high_range": "0.43-0.58",
+      "low_median": 0.63,
+      "high_median": 0.56,
+      "edit_action": "别把每句都写成 15–25 字；在该强调的地方给一个 5–8 字短句。不人为制造凌乱句或残缺句。",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "cite"
+      ],
+      "note": "正式报告与学术的长句是功能，禁用该动作。"
+    },
+    "short_sent_ratio": {
+      "label": "短句占比",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "14.3-40.5",
+      "high_range": "4.7-25.7",
+      "low_median": 34.2,
+      "high_median": 20.0,
+      "edit_action": "连续三句以上同长度时，把其中一句压成短句或补一句短对话；不按比例硬凑短句。",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "cite"
+      ],
+      "note": "学术长句不适用。"
+    },
+    "single_sent_para": {
+      "label": "单句成段",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "5-9",
+      "high_range": "3-30",
+      "low_median": 9.0,
+      "high_median": 7.0,
+      "edit_action": "允许一句独立成段承载停顿；不要每段都三到五句的整齐块状。",
+      "conflicts_with_functions": [
+        "report_metrics",
+        "instruct"
+      ],
+      "note": "报告与教程的整齐分段是排版功能。"
+    },
+    "hedge": {
+      "label": "留余地密度",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "0-5.37",
+      "high_range": "0-2.72",
+      "low_median": 4.59,
+      "high_median": 1.21,
+      "edit_action": "对记不准的时间、数量、感受写「大概／好像／记不清／多半」；但事实、数字和引用不能因此变模糊。",
+      "conflicts_with_functions": [
+        "report_metrics",
+        "cite",
+        "formal_tone"
+      ],
+      "note": "报告与新闻的确定性表述是功能，禁用该动作。"
+    },
+    "colloquial": {
+      "label": "口语颗粒密度",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "13.76-32.20",
+      "high_range": "11.78-20.38",
+      "low_median": 30.13,
+      "high_median": 17.65,
+      "edit_action": "语气词来自人物原话或作者当时的说法，不外插口头禅；不为抬高读数加「吧、呢、啊」。",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "cite",
+        "report_metrics"
+      ],
+      "note": "正式报告、学术、新闻禁用。"
+    },
+    "absolute": {
+      "label": "绝对断言密度",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0-3.22",
+      "high_range": "0-3.73",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "argue",
+        "persuade"
+      ],
+      "note": "两组中位数同为 0，只观察。观点与宣传文的强断言是功能，不据此删主张。"
+    },
+    "nominalization": {
+      "label": "名词化动词",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0-1.07",
+      "high_range": "0-3.60",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "note": "两组中位数同为 0，只观察。"
+    },
+    "sent_start_repeat": {
+      "label": "句首重复",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0-1.80",
+      "high_range": "0-3.00",
+      "edit_action": "",
+      "conflicts_with_functions": [],
+      "note": "启发式（只比相邻句首二字），证据不足，只观察。"
+    },
+    "listing_marker": {
+      "label": "列表标记",
+      "signal": "writing_style",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0-0",
+      "high_range": "0-0",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "instruct",
+        "report_metrics"
+      ],
+      "note": "全样本为 0，无区分度；教程与报告的编号是功能，不作为改稿目标。"
+    },
+    "para_len_cv": {
+      "label": "段落参差",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "0.52-0.61",
+      "high_range": "0.54-0.66",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "report_metrics"
+      ],
+      "note": "方向相反，只观察。"
+    },
+    "self_repair": {
+      "label": "改口补充痕迹",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "0-1.07",
+      "high_range": "0-2.48",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "cite"
+      ],
+      "note": "两组中位数同为 0；括号里的补充也可能是引用标注，只观察。"
+    },
+    "punct_variety": {
+      "label": "标点种类",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "3-12",
+      "high_range": "6-11",
+      "edit_action": "",
+      "conflicts_with_functions": [],
+      "note": "低风险组中位数反而更低，方向相反，只观察；不为拟人化加破折号或省略号。"
+    },
+    "idle_line": {
+      "label": "闲笔句占比",
+      "signal": "writing_style",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "1.8-41.9",
+      "high_range": "0-14.3",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "instruct",
+        "report_metrics"
+      ],
+      "note": "启发式且区间宽，v3 分段观察提示过方向，但独立稿上不显著，只观察。"
+    },
+    "first_person": {
+      "label": "第一人称密度",
+      "signal": "writing_style",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "8.59-44.72",
+      "high_range": "0-31.06",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "note": "叙事与书信多用、报告与学术少用，是文体差异不是质量差异，只观察。"
+    },
+    "second_person": {
+      "label": "第二人称密度",
+      "signal": "writing_style",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "0-6.44",
+      "high_range": "0-8.39",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "instruct"
+      ],
+      "note": "教程与书信的「你」是功能，只观察。"
+    },
+    "mattr": {
+      "label": "滑窗字种比",
+      "signal": "detector_stat",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "76.410-84.210",
+      "high_range": "80.750-88.050",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "define",
+        "cite"
+      ],
+      "note": "50 汉字滑窗字种比；两组区间大面积重叠。英文 TTR 阈值（0.56/0.61）不适用汉字口径。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "hapax_ratio": {
+      "label": "一次字占比",
+      "signal": "detector_stat",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "43.920-56.540",
+      "high_range": "43.010-48.500",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "define",
+        "cite"
+      ],
+      "note": "只出现一次的汉字 / 字种数；术语与专名会影响读数，只读数。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "bigram_repeat": {
+      "label": "二元组重复",
+      "signal": "detector_stat",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "7.530-28.670",
+      "high_range": "6.350-15.720",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "define",
+        "instruct",
+        "report_metrics",
+        "quote"
+      ],
+      "note": "最高频汉字 2-gram 占比/千；实测方向与公开描述相反，只观察，禁止当作改稿目标。术语复现是文体功能。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "trigram_repeat": {
+      "label": "三元组重复",
+      "signal": "detector_stat",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "3.230-12.570",
+      "high_range": "2.400-7.290",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "define",
+        "instruct",
+        "quote"
+      ],
+      "note": "最高频汉字 3-gram 占比/千；实测方向与公开描述相反，只观察，禁止当作改稿目标。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "adj_overlap": {
+      "label": "相邻句重合",
+      "signal": "detector_stat",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "6.850-11.550",
+      "high_range": "4.670-10.460",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "instruct",
+        "define",
+        "report_metrics"
+      ],
+      "note": "相邻句汉字集合 Jaccard 均值 %；实测方向与公开描述相反，只观察，禁止当作改稿目标。步骤/术语复现是功能。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "sent_len_sd": {
+      "label": "句长标准差",
+      "signal": "detector_stat",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "6.290-9.290",
+      "high_range": "8.090-11.590",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "note": "句长（汉字）总体标准差。第三方报告称「AI 句长标准差 5-8」，而本批高风险稿为 8.09-11.59、低风险稿 6.29-9.29；该阈值对中文样本不成立。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    },
+    "char_entropy": {
+      "label": "字频熵",
+      "signal": "detector_stat",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "6.878-7.748",
+      "high_range": "7.019-7.984",
+      "edit_action": "",
+      "conflicts_with_functions": [],
+      "note": "汉字一元香农熵，是困惑度的离线代理，不是语言模型 perplexity；不得为提熵加生僻字。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    },
+    "sent_entropy_cv": {
+      "label": "逐句熵波动",
+      "signal": "detector_stat",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "0.152-0.246",
+      "high_range": "0.148-0.234",
+      "edit_action": "让一段里出现一次明显的用词密度落差（长密句后接一句短白句），不要全篇同一节奏；不靠加生僻字刷熵。",
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "note": "逐句字熵变异系数；低风险中位数略高，方向与 burstiness 描述一致，但两组区间重叠，只给方向。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    },
+    "punct_ratio": {
+      "label": "标点占比",
+      "signal": "detector_stat",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "14.120-16.860",
+      "high_range": "12.590-20.910",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "explain"
+      ],
+      "note": "标点/汉字 %；区间重叠且高风险跨度更大，只读数。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "comma_ratio": {
+      "label": "逗号占比",
+      "signal": "detector_stat",
+      "direction": "band",
+      "evidence_class": "watch",
+      "low_range": "6.210-8.490",
+      "high_range": "6.470-8.240",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "explain"
+      ],
+      "note": "逗号顿号/汉字 %；两组中位数几乎相同，只读数。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "semicolon": {
+      "label": "分号冒号密度",
+      "signal": "detector_stat",
+      "direction": "lower",
+      "evidence_class": "tendency",
+      "low_range": "0.000-9.670",
+      "high_range": "8.150-13.730",
+      "edit_action": "把用来凑并列的分号、冒号改成两个独立短句或直接删掉；报告/学术里作为术语、参数或引文格式的冒号保留。",
+      "conflicts_with_functions": [
+        "report_metrics",
+        "define",
+        "cite",
+        "formal_tone"
+      ],
+      "note": "分号冒号/千字；低风险组多数为 0，高风险组 8.15-13.73，方向一致但区间重叠，只给方向不凑阈值。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "clause_cv": {
+      "label": "小句参差",
+      "signal": "detector_stat",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "0.376-0.503",
+      "high_range": "0.422-0.548",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "note": "逗号切分的小句长度变异系数；实测方向与公开描述相反，只观察，禁止当作改稿目标。",
+      "source": "文体计量学公开特征（TTR/MATTR/hapax/n-gram，英文 token 口径）"
+    },
+    "window_drift": {
+      "label": "窗口密度漂移",
+      "signal": "detector_stat",
+      "direction": "higher",
+      "evidence_class": "tendency",
+      "low_range": "0.068-0.097",
+      "high_range": "0.055-0.107",
+      "edit_action": "让各段信息密度不齐：一段给细节、另一段只留一两句对话；不要每段都塞同量的信息。",
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "note": "50 字滑窗字种比的变异系数（信息密度分布代理）；低风险中位数略高但区间重叠，只给方向。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    },
+    "specificity": {
+      "label": "具体标记密度",
+      "signal": "detector_stat",
+      "direction": "higher",
+      "evidence_class": "watch",
+      "low_range": "5.370-25.780",
+      "high_range": "6.210-104.550",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "report_metrics",
+        "cite"
+      ],
+      "note": "数字/量词/时间/序数 每千字。实测方向与公开描述相反，只观察，禁止当作改稿目标。高风险稿最高 104.55/千字仍 1.0，堆数字不能降分；「具体」指可指认的主体与动作。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    },
+    "vagueness": {
+      "label": "泛化词密度",
+      "signal": "detector_stat",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0.000-0.000",
+      "high_range": "0.000-0.000",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "cite",
+        "argue"
+      ],
+      "note": "两组均为 0，样本内无区分度；保留读数用于将来新样本复核。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    },
+    "judgement": {
+      "label": "判断句密度",
+      "signal": "detector_stat",
+      "direction": "lower",
+      "evidence_class": "watch",
+      "low_range": "0.000-0.000",
+      "high_range": "0.000-0.000",
+      "edit_action": "",
+      "conflicts_with_functions": [
+        "argue",
+        "conclude",
+        "explain"
+      ],
+      "note": "两组均为 0，样本内无区分度；报告与观点文的判断句是功能，不据此删。",
+      "source": "朱雀检测原理第三方公开描述（困惑度/爆发性/信息密度分布）"
+    }
+  },
+  "clusters": {
+    "polish": {
+      "label": "整理腔（越低越像写出来的，不是排出来的）",
+      "members": [
+        "boilerplate",
+        "parallel",
+        "degree_adv",
+        "absolute",
+        "para_open_template",
+        "nominalization",
+        "connective"
+      ],
+      "low_range": "0.000-0.309",
+      "high_range": "0.000-0.568",
+      "note": "标准化求和，两组重叠（四轮复盘 0.165、演练 v6 0.000 落在低风险区间内），不能当作判据。"
+    },
+    "voice": {
+      "label": "说话感（短句、留余地、口语颗粒、句长参差、闲笔、改口）",
+      "members": [
+        "short_sent_ratio",
+        "idle_line",
+        "hedge",
+        "colloquial",
+        "self_repair",
+        "sent_len_cv"
+      ],
+      "low_range": "0.351-0.743",
+      "high_range": "0.655-0.868",
+      "note": "方向明显但仍有重叠（云签到 0.743 与四轮复盘 0.655），只用于定位改哪一段。"
+    },
+    "detector_repeat": {
+      "label": "重复与泛化（二/三元组重复、相邻句重合、泛化词、判断句）",
+      "members": [
+        "bigram_repeat",
+        "trigram_repeat",
+        "adj_overlap",
+        "vagueness",
+        "judgement"
+      ],
+      "low_range": "3.522-9.654",
+      "high_range": "2.854-6.418",
+      "note": "标准化均值；高风险反而更低，方向与公开描述相反，两组重叠，不能当判据。",
+      "signal": "detector_stat"
+    },
+    "detector_rhythm": {
+      "label": "节奏爆发（句长标准差、逐句熵波动、小句参差、窗口漂移）",
+      "members": [
+        "sent_len_sd",
+        "sent_entropy_cv",
+        "clause_cv",
+        "window_drift"
+      ],
+      "low_range": "1.736-2.503",
+      "high_range": "2.220-3.095",
+      "note": "高风险组反而更高；与「AI 更均匀」的公开描述不一致，不能当判据。",
+      "signal": "detector_stat"
+    }
+  },
+  "genre_disabled": {
+    "narrative": {
+      "listing_marker": "叙事不用编号列表",
+      "specificity": "叙事里的数量与时间是情节，不为分数增删"
+    },
+    "fiction": {
+      "listing_marker": "小说不用编号列表",
+      "specificity": "小说里的数量与时间是情节，不为分数增删"
+    },
+    "explainer": {
+      "hedge": "说明文要把条件写清楚，不用「大概、好像」",
+      "colloquial": "说明文保持平实语体",
+      "idle_line": "说明文每句要承担解释功能",
+      "vagueness": "说明文的限定语是准确口径"
+    },
+    "tutorial": {
+      "listing_marker": "步骤编号是教程功能",
+      "para_open_template": "「首先／其次」是步骤顺序词",
+      "connective": "步骤因果必须显式",
+      "hedge": "成功条件不能含糊",
+      "self_repair": "改口补充会破坏步骤清晰度",
+      "bigram_repeat": "步骤与术语复现是功能",
+      "trigram_repeat": "步骤与术语复现是功能",
+      "adj_overlap": "步骤间用词一致是功能",
+      "semicolon": "参数与格式里的冒号是功能",
+      "specificity": "步骤编号与参数是功能",
+      "judgement": "成功条件要写清"
+    },
+    "opinion": {
+      "hedge": "观点文的立场要清楚，限定语另按引用处理",
+      "judgement": "观点文要下判断",
+      "vagueness": "限定语是论证功能",
+      "semicolon": "分号可用于并列论据"
+    },
+    "report": {
+      "colloquial": "正式语体",
+      "hedge": "指标口径不能含糊",
+      "short_sent_ratio": "报告长句常见",
+      "sent_len_cv": "不强凑句长参差",
+      "single_sent_para": "整齐分段是排版功能",
+      "self_repair": "正式语体不改口",
+      "idle_line": "报告不写闲笔",
+      "semicolon": "指标与表格前的冒号是格式",
+      "specificity": "报告数字是功能，不为改读数增删",
+      "judgement": "结论与推断是报告功能",
+      "vagueness": "引用与口径说明是功能",
+      "sent_len_sd": "报告句式由口径决定",
+      "clause_cv": "长句由口径决定",
+      "window_drift": "段落密度由结构决定",
+      "punct_ratio": "标点由格式决定",
+      "comma_ratio": "标点由格式决定",
+      "mattr": "术语影响字种比",
+      "hapax_ratio": "术语影响一次字",
+      "char_entropy": "术语影响字频熵"
+    },
+    "marketing": {
+      "hedge": "主张要可核对",
+      "specificity": "卖点数字是功能",
+      "judgement": "主张句是功能"
+    },
+    "news": {
+      "colloquial": "新闻语体",
+      "hedge": "事实来源必须明确",
+      "idle_line": "新闻每句承担事实",
+      "self_repair": "新闻不改口",
+      "judgement": "导语要交代结论",
+      "semicolon": "电头与引语格式",
+      "sent_len_sd": "新闻段落规整",
+      "clause_cv": "新闻句式规整",
+      "window_drift": "段落密度由倒金字塔决定"
+    },
+    "academic": {
+      "colloquial": "正式语体",
+      "short_sent_ratio": "学术长句常见",
+      "sent_len_cv": "不强凑句长参差",
+      "self_repair": "学术不改口",
+      "idle_line": "学术不写闲笔",
+      "connective": "论证链必须显式",
+      "hedge": "限定语由方法与引用承担",
+      "semicolon": "引文与公式格式",
+      "specificity": "数据由方法决定，不为改读数增删",
+      "judgement": "推断与结论是学术功能",
+      "vagueness": "文献综述的限定语是功能",
+      "bigram_repeat": "术语复现是功能",
+      "trigram_repeat": "术语复现是功能",
+      "adj_overlap": "术语复现是功能",
+      "sent_entropy_cv": "学术语体节奏稳定",
+      "window_drift": "章节结构决定密度",
+      "punct_ratio": "引文与公式影响标点",
+      "comma_ratio": "长句由论证决定"
+    },
+    "speech": {
+      "para_open_template": "演讲的层次提示是现场功能",
+      "parallel": "排比与呼告是演讲功能",
+      "sent_len_sd": "排比要求句长整齐",
+      "clause_cv": "排比句内节奏是功能",
+      "window_drift": "段落由讲稿结构决定",
+      "mattr": "排比复现是功能",
+      "hapax_ratio": "排比复现是功能",
+      "bigram_repeat": "排比复现是功能",
+      "trigram_repeat": "排比复现是功能"
+    },
+    "review": {
+      "hedge": "评测结论要明确",
+      "specificity": "规格数字是功能",
+      "judgement": "评测结论是功能"
+    },
+    "correspondence": {},
+    "custom": {
+      "needs_confirmation": "先确认该体例必须保留哪些部分，再决定启停；未确认前所有写作方式规则只显示读数"
+    }
+  },
+  "revision_rules": [
+    "否决：第一人称、句长段长阈值、破折号黑名单、比喻设问禁令、检测分数作门槛、'任何结构改写都有效'。",
+    "数字要有比对、方法要可执行；主张要有边界、代价要保留。方向是可核对，不要求写作者在场或亲历。",
+    "改写后核对数字、日期、专名、引号内 span 是否逐字保留；11 个 humanizer 在 35-65% 文档里改动过可核查单元。",
+    "结构与格式必须分开：改的是段落职能与信息顺序，不是换行、空行、段首缩进或标点样式。",
+    "轻度润色可能升分：L1 轻改在所有检测器 AUROC 全部≥L0；不要再把'调句长/换语气'当降分路径。",
+    "段间职能轮换只作审查提示：本地 8 样本机检漏判 2/5，不能做硬门禁。不要把'段首槽位'写成禁令，叙事与教程里这些槽位有真实功能。",
+    "2026-11-25 交叉验证：35 个独立来源、7 个证据域。只采纳多源支持的措辞层弱提醒，不新增任何内容层强制或数值阈值。",
+    "送检稿默认不少于700字；2026-11-25两轮新题验证：518/624/595字全1.0，790字说明文0.3456可交付，710字教程和676字虚构仍1.0。长度与信息锚必要但不充分，不因教程或虚构失败就强加人称、情绪或失败经历。",
+    "2026-11-25 外部研究后，句长、段长、比喻、设问、破折号、名词化和数字密度都不设硬目标；它们与外部样本或本地朱雀样本存在冲突。",
+    "无据权威点名来源或删；来源出现在引号里不算正文使用。",
+    "对举只在纠正读者真实误解时保留；只是加重语气的「不是X而是Y」删掉，留证据。",
+    "署名删除测试：删掉署名后放到任何账号下都成立，说明缺作者真正知道的约束、取舍或边界；没有就降低断言强度，不编经历。",
+    "琐事戏剧化测试：闹钟、天气、聊天消息、衣物褶皱等琐事若全部写成悬疑或命运转折，要放进明确处境或降低强度。",
+    "歧义回收测试：看似有深意的含混句必须在后文被主题或动作回收；回收不了就写清主体和动作，不制造假深刻。",
+    "隐喻删除测试：删掉「像……一样/仿佛……」后意思几乎不变，说明隐喻不承重，删掉；能解释人物状态或机制才留。",
+    "信息增量测试：删掉某段后下一段仍成立，就说明这段只重复前文；补新事实、新动作、新条件或新反驳，或直接删。",
+    "结构指纹：词面检查全清但读起来仍像同一模板时，换问题入口、段落职能和证据顺序；只换同义词无效。",
+    "弱信号按簇：同一段 1-2 个弱提醒只警告、不改；3 个及以上才按簇重写该段。单个破折号、设问、比喻不构成 AI 证据。",
+    "2026-11-25 规则只管措辞，不管内容：不强制写作者在场、不强制代价、不强制承认不知道、不按文体判死刑。任何文体都能用同一套措辞规则。",
+    "先出本篇规则卡，只改启用的写作方式维度；禁用维度一律不碰，文体功能优先。",
+    "禁止项优先：先清掉成品腔、对称结构、程度副词、段落模板开头，再谈倾向项。",
+    "一次只改一个变量（开场／句长节奏／套语／短句／段落开头之一），改完重测，不一次堆十处。",
+    "倾向项只给方向，不凑数字阈值；不为抬高短句占比把句子写残，不人为加口头禅或破折号。",
+    "每轮改完先跑 fidelity 核对事实，再跑 writing_style.py 看读数，最后才考虑实测。",
+    "同一稿的多版只算一个独立样本，多版不算多次成功；分段结果只用于定位，不把各段分数相加。",
+    "低风险样本不等于稳定过检：改几个字就可能翻转，定稿必须按该版本单独实测。",
+    "不用 conf 换算作者身份概率，不为降分删条件、数字、单位、引用、步骤或完整结论。",
+    "每次真实检测用 rules.py observe 记一次；learn 复核 zero_rule 是否仍成立，不成立就降级为 watch。",
+    "文本质量结论与检测观测分开报告；规则卡只描述改哪里，不预测分数、不承诺过检。",
+    "检测侧统计特征只读数：16 维里 13 维是观察项、6 维方向与公开描述相反，禁止把任一读数当达标阈值。",
+    "改稿动作按文体启停：教程/报告/学术的步骤、结论、口径、引用、术语复现是功能，不为改节奏或降重复删掉。",
+    "一次只改一个变量：改完先跑 fidelity 保真，再跑 writing_style / detector_style 读数，最后才考虑送检。",
+    "不为提高字频熵加生僻字，不为提高句长参差写病句，不为降低 n-gram 重复删术语。",
+    "短文本（<100 汉字）不据统计读数改稿。",
+    "「具体」指可指认的主体与动作，不是堆数字：高风险稿具体标记密度最高 104.55/千字仍 1.0。",
+    "新检测结果用 rules.py observe 回流；learn 复核禁止项、冲突证据自动降权，规则库不钉死。",
+    "同一 brief 多模型生成时，先用同一套措辞层硬项收敛可编辑差异，再按真实 risk 选版；不要把某一模型的写法外推成通用规则。",
+    "数值区间只作生成合同，不预测过检；诊断样本可标 diagnostic 送检，但不得计入交付或成功样本。",
+    "跨模型稳定性只报告 risk 方差、conf 方差和同版一致性，不承诺任何模型或任何规则能稳定过检。",
+    "检测选版优先于单稿反复改字：同一 brief 先生成 3 个候选，逐版实测，再选最低风险版；风险仍高时扩到 5-8 个。",
+    "共享证据合同只收敛输入差异，不保证降低风险；固定事实清单与信息顺序可能把多版一起锁进同一高信号结构。",
+    "每次比选必须保存最优稿 sha256 与候选检测记录；旧稿结果不能代表新稿，也不能拿旧 hash 交付。",
+    "候选数 N 只算独立候选：先变结构方向，再做词面/段首/形态读数；换皮稿不计入 N。",
+    "生成多候选时用不同入口（问题、物件、误解、边界、过程、对照、反例、收束），不把固定事实清单当多样性来源。",
+    "比选用 screen.py --diversity 读数、--out 写选择记录；交付仍按同版 sha256 与字数复核。",
+    "API 额度有限时先用 local_score.py 排序候选；本地分数只是预筛，不能当检测分或交付证据。",
+    "最低 API 预算为 2：八候选实测中本地前两名包含唯一可交付稿，预算 1 会漏掉。预算更宽时送 3-5 个。",
+    "本地模型必须随真实检测样本重训，并公布留出 MSE、三选一/三选二命中；指标退化就停止用于预筛。",
+    "XR31 信息链要可核对：先写清时间、数量、顺序、失败与修正，没有可核对链条就换题材。",
+    "XR32 细节从事件里长出来：删掉后事件少一环的才留，能删的布景一律删。",
+    "XR33 场景白描门禁不是写作目标：不要为满足正则反复用同一称谓作主语。",
+    "XR34 形式调参不投入：加引号、语气词、换人称、调句长、堆数字都已被否决。"
+  ],
+  "caveats": [
+    "12 篇独立稿样本小，低风险组文体分布不均（叙事 3、说明 1、观点 1），区间是校准参考不是定律。",
+    "21 个单变量与 2 个组合簇都不能完全分开低风险与高风险稿；可数的写作方式特征不足以解释检测结果。",
+    "六版同稿属同一 doc：risk 在 0.3443-1.0 间变动，与写作方式指标无单调关系，只用来证明局部敏感。",
+    "「像真人写作」是方向性编辑，不是把文章写乱、写残、写错；正确性与可读性始终优先。",
+    "16 个检测侧统计特征在 12 篇中文独立稿上：0 个禁止项、3 个倾向项、13 个观察项；6 个维度的实测方向与英文/第三方公开描述相反。",
+    "高风险稿句长标准差 8.09-11.59、具体标记密度最高 104.55/千字，均高于低风险组；「把句子写得更参差 / 塞更多数字」不能当降分手段。",
+    "字频熵是困惑度的离线代理，不是语言模型 perplexity；汉字 2/3-gram 重复率不对应英文 token n-gram，公开阈值一律不套用。",
+    "低于 100 汉字的文本统计读数不稳定，规则卡只显示读数、不作改稿依据。",
+    "37 个单变量（21 写作方式 + 16 检测侧）与 4 个组合簇都不能分开低风险与高风险稿；规则是编辑动作与证据等级，不是过检公式。",
+    "2026-11-17 同题说明文三版实测：v1(none) risk 1.0/conf 0.5824；v2 只改分段（28 句逐字未动，单句成段 2→6）risk 1.0/conf 0.5824 完全不变；v3 换 product_facts 反推荐骨架且 anchors 达标，risk 仍 1.0 而 conf 升到 0.9218。锚点达标与排版调整都不能当作检测改善的证据。",
+    "2026-11-18 支线实验（11 次真实检测）：同稿毛边剂量与 risk 单调相关，但等长静态描写不降分；支线规则在 2 篇通过稿上成立、3 篇反例上不成立，属经验阈值，不承诺必过。",
+    "pass_gate 的结构线只决定值不值得送检；判定必须来自同版实测，哈希或字数不一致一律 UNVERIFIED。",
+    "启发式支线识别不可靠（v5 与 v6 都识别为 2 处，静态描写反而 3 处），支线计数必须用 --outline 显式标注。",
+    "2026-11-18 跨文体实验：同一支线规则在门禁卡（0.3207）成立，在电梯镜子（1.0）与快递柜（0.5541/0.7307）不成立；快递柜拆段加时间线使 risk 从 0.5541 升到 0.7307，改动方向不单调。",
+    "质量门禁只拦空转套话、连续抽象、段落复读、句长失控；9 篇真实稿全部 PASS，它不区分检测分数，也不评价文采。",
+    "样本重复问题已修正：tests/exp/L5.txt 与相亲稿逐字相同，随机实测评测稿与 fail-review-1.0.md 逐字相同；独立低风险样本实际为 4 篇（相亲/辞职/修车/云签到），此前按 5 篇统计。",
+    "观点文没有低风险样本：此前「观点文 0.18」来自 tests/exp/L5.txt 与相亲稿逐字相同，属重复样本，已剔除；远程办公两版质量分 95/100，检测仍 1.0（conf 0.7149/0.9535）。",
+    "迭代流水线的分数是内部质量标准，只用于同稿版本比较；它不预测检测分数，也不能替代送检。",
+    "策略卡按文体×材料给结构：同一 explainer，firsthand 走调查链、product_facts 走文档核查、none 直接阻断；不能把「具体经历」套到所有主题上。",
+    "2026-11-18 鞋柜六版实测：v2-v6 形态全对齐 0.0 区间仍判 1.0（conf 0.7823→0.5811），书面词清零、补人名年份都没用；v7 只改三处（情绪开头、带称呼的对话、删静态描写）→ 人工 100%/risk 0.0/conf 0.4669。中性旁观是主因，不是虚构。",
+    "2026-11-18 非叙事四篇实测：说明文 304/592 字均 1.0（conf 0.7319/0.9588），教程 319/568 字均 1.0（conf 0.742/0.8854）。扩写与结构不能替代一手材料；说明文与教程的过检前提是独家信息。",
+    "2026-11-18 教程四版实测：真实材料但用「坑一/坑二/坑三+代码块」写，conf 0.9999；改成时间顺序的过程记录降至 0.4601；再加情绪反弹 0.7085，加同事对话回到 1.0。教程不吃情绪和对话，叙事吃。同一手法在不同文体里方向相反。",
+    "2026-11-18 删目录教程：removedirs 连带删除的真实事故写成过程记录，0.2241（人工77.6%），是 tutorial 最佳；同一篇把啰嗦句改紧凑、加 config.json 细节，反弹到 1.0（conf 0.6145）。紧凑化会暴露设计感，教程要留不完美的表达。",
+    "2026-11-18 删目录教程大改：在 v1（0.2241）上一次性加短句冲击、跑题句、事后补充、拆段，反弹到 0.7026（conf 0.858）。口语要由内容需要驱动，为口语而加的口语是新的设计感。过检文本是不稳定平衡，改任何一处都可能崩。",
+    "2026-11-18 humanizer-pro（本地无 API）：公布假阳性 0.1%、捕获率 2.9%；原则是「单例不成立」「过度修改也是失败」。与本项目实测一致：删目录教程 v1 0.2241，改动任一处反弹到 0.70-1.0。检测按簇判，单例只提示。",
+    "2026-11-18 Humanizer-zh 补六类中文检查点（长定语/进行+动词/被字堆叠/四字排比/万能背景/套话收尾）；四字排比不做正则，误伤率高。shuorenhua 的保护区与撤销机制已写进策略卡。",
+    "2026-11-18 Humanizer-zh 补六类中文检查点（长定语/进行+动词/被字堆叠/四字排比/万能背景/套话收尾）；四字排比不做正则，误伤率高。shuorenhua 的保护区与撤销机制已写进策略卡。",
+    "2026-11-18 特征画像：从五篇0.0稿提取13项数值区间，按卡写洗衣机一篇，数值全对齐仍1.0（conf 0.7331）。语言数值是必要条件；第二层是叙述技术（他者原话、信息落差、未闭合、闲笔占比、叙述距离、时间处理、视角），不是事件要素。把「必须有人反对」写进卡会退化成内容模板。",
+    "2026-11-18 生成端验证：compose 按数值区间出指令，AI 一次成稿，rewrite 查出 4 项偏离（24段/对话35%/数字4.5），补两段闲笔后全过，超市的秤送检 0.0（人工100%，conf 0.4793）。指令里没有内容要求，只有数值和技术。",
+    "2026-11-18 判断型文案实测：三个取舍+数据+边界，通篇无故事、无第一人称叙事，仍1.0（AI占比0.23，conf 0.9999）。信息型文体（说明/文案/报告）在朱雀上是高基线，和叙事不是同一条路。不要用「必须有叙事人格」解释这类失败。",
+    "2026-11-18 书信版文案：对人有称呼、有判断、有不客气，875字，仍1.0（conf 0.9811）。说明/判断/书信三种形式都过不了。根因不是文体，是内容类型：介绍自己工作的文章本质是总结，总结正是 AI 最像的领域。要过检只能写具体决策过程，不能写功能清单。",
+    "2026-11-18 撤回错误结论：曾写「说明文和教程没有事件，靠独家信息，编不出来就过不了」，这是归因错误。人类写的说明文当然能过检。过不了的是我写的那两版，原因是结构太完整、每段一样重、没有取舍、没有不确定。文体不背这个锅。",
+    "2026-11-18 说明文趋势：电饭煲0.96 → 行尾符v1 0.77 → v2加事故代价 0.65 → v3加他者冲突与不客气判断 0.62。不是文体死刑，是还没掌握。每轮加的都是写作技术（代价、他者、判断），不是内容模板。",
+    "2026-11-18 说明文 v4 大改：加对话15%、闲笔12%、长句、缩到616字，具体锚从9.79降到6.6，conf 0.588。五轮趋势 0.96→0.77→0.65→0.62→0.59，这些技术都不是关键变量。下一个假设：结局闭合度。0.0稿全是没解决，说明文全是解决了。",
+    "2026-11-18 说明文 v5：只改结局为不闭合，conf 0.588→0.5869，几乎不变。假设证伪：结局闭合度不是变量。六轮趋势0.96→0.77→0.65→0.62→0.59→0.587，在0.59附近停住。有效项：取舍、事故代价、他者冲突；无效项：结局、字数、闲笔比例。",
+    "2026-11-19 非虚构禁编：说明文第七版（无编造）866字，risk 1.0，conf 0.5707，比上一版 0.5869 再降，且没有因为删掉虚构人物掉分。结论：编故事降分是假收益，删掉不亏。机制改为 material.py 台账 + 审计 A13 硬项，非虚构正文里每句引语必须有出处。",
+    "检测分数在说明文上停在 0.57-0.59。已排除：结局闭合、字数、闲笔比例、对话占比、编造人物。未排除：题材是否已被写烂、检测器对「完整结构」的偏好。",
+    "2026-11-19 说明文第一篇过检：616字，risk 0.0，人工1.0，conf 0.311。改动四处：①删掉全部编造人物；②第一人称做决定（我删/我砍/我试过）；③段落长短不齐，不再一版一段平行铺开；④不出现行业词（赋能/闭环/底层逻辑/颗粒度）。前六版全部 risk 1.0。单篇样本，未复现。",
+    "2026-11-19 新增 stance.py：查第三方表述、第一人称、语义转换（意味着/体现了/说明）、AI行业词、段首概括句比例。段首概括句在 0.0 叙事里也有 70%，不能当判据，只记录不判定。",
+    "2026-11-19 评论体反证：同一套四条（写作者在场、无第三方腔、无语义转换、无行业词）全过，评论仍 risk 1.0，两版 0.5911、0.6028。说明四条是必要条件，不是充分条件。说明文的 0.0 不能外推成「这套规则全文体有效」。",
+    "2026-11-19 跨文体层已落地：strategy.GLOBAL_KEEP/GLOBAL_DROP 对 12 种文体全部注入；审计 D16（第三方表述）D17（AI 行业词）不分文体。台账只对非虚构生效。",
+    "2026-11-19 说明文 0.0 未复现：第二篇同文体（Windows 260 路径，621字）四条规则全过，risk 1.0，conf 0.5426。两篇风格读数几乎一致（616/621字、具体锚10.28/8.85、闲笔3.3/3.3），结果一个 0.0 一个 1.0。结论：风格指标不能决定结果，差异在内容——删人那篇写的是我自己的错误，路径这篇是任何人都能写的通用知识。",
+    "2026-11-19 待验变量：检测器对同一文本重复送检是否稳定。两篇指标几乎相同却差 1.0，要么是内容语义，要么是检测抖动，现在无法区分。",
+    "2026-11-19 说明文 0.0 复现成功：同一篇《说明文-260》只改两处——开头换成反应先行、加一段真实误操作（59583 字节误打包，删掉重来），risk 1.0→0.0，conf 0.5426→0.3796。字数 621→688，字数本身已被证伪不是变量。这证明主变量不是风格读数，是写作者有没有付代价。",
+    "2026-11-19 四条通用规则 + 代价，两篇说明文都到 0.0（删人 0.311、260 0.3796）。叙事三篇 0.0 也都有损失。评论两版没有真实代价（写的是观点），仍 1.0。假设：代价是可迁移的主变量。",
+    "2026-11-19 用户指出「我这样，你那样」的训示句一眼是 AI。49 份样本核查：risk=0 的 4 篇平均 0 处训示句，risk=1 平均 0.33 处；但《说明文-260》带 3 处仍拿 0.0。结论：训示腔是文风病，不是判分开关。已加 humanizer 弱项 preach + stance 提醒，教程和书信不适用。",
+    "2026-11-19 语义清理有效：同题三版，0.5426（含训示与对举）→ 0.3796（加真实代价）→ 0.1952（删训示句、对举定义、格言收束、过渡铺垫）。risk 早已是 0.0，conf 从 0.38 降到 0.20。结论：语义病主要压低置信度，不改变二元判定。",
+    "2026-11-19 新增三条弱项：signpost（过渡铺垫）、aphorism（格言收束）、contrast_def（对举定义）。样本核查显示 14 类表层套话在现有稿子里命中率接近 0，说明失败稿不是被套话拖住的，是被句式结构拖住的。",
+    "2026-11-19 全语料通病统计（65 篇）：训示腔 12 篇、对举定义 6 篇、过渡铺垫 4 篇、格言收束 2 篇、段尾甩数字 8 篇 10 处。这些是我自己的惯性，不是判分开关——过检稿里也有。已全部做成提醒项。",
+    "2026-11-19 修两处误报：长定语把「编的比真的更像人写的」这类比较句误判，并列列举「的、遛狗的」也误判；装饰性标题对教程/报告不再报，编号在那里是功能。",
+    "2026-11-19 用户指出两句典型 AI：「一个是毛病，一个是必需」（对称对举）、「它拦三件事」（数量预告）。新增四个结构腔检测：pre_announce 数量预告、noun_list 清单骨架（连续三段短名词句开头）、SYMMETRY 对称对举、parallel_sent 同构排比。全部只提醒，不阻断——过检稿里也出现过排比。",
+    "2026-11-19 真实文案实测：杜蕾斯诗体句长 7.3/短句 0.92、短句文案 12.1/0.36、人民日报评论 46.8/0.15，我的文案 16.3/0.33。句长跨度 7–47，说明人写没有固定长度。真人文案具体锚 0–1.65，我 4.42，参数堆太多像说明书。规则必须分语域：政论允许排比四字，品牌文案允许对举短句。已把对举提醒阈值提到 ≥2。",
+    "2026-11-19 真人样本扩充到 9 段（评测 2、影评 2、政论 1、品牌文案 2、短句 1，加自己的稿 2）。评测/影评短句比只有 0.14–0.20，比我的文案低；说明「每句都短」是文案体，不是文章体。评测类真人稿全部有缺点段，且缺点写得比优点具体——已写进 review 的必需证据。",
+    "2026-11-19 语料批抓成功：GitHub raw 可直连（新闻站被拦）。抓阮一峰周刊 45 篇（真长文，句长 p50 21.9）与 gitblog 博客 109 篇（句长 p50 20.4、短句 p50 0.30、具体锚 p50 6.97、段数 p50 36）。据此把 wechat/explainer/opinion 的句长上限从 18-22 放到 24-26，短句上限从 0.55-0.75 收到 0.45-0.50。旧区间是按过检稿倒推的，偏窄。",
+    "2026-11-19 阈值按 154 篇真人语料重标：最长句上限 75/100 → 110（原设定误伤 42%）、平均句长 32/50 → 35、硬项阈值 3 → 8（原误伤 28%）、复读相似度 0.75 → 0.92、空转套话 2 → 3。调整后真人语料零缺陷率 70%，单条误报最高 12%（复读，且多为周刊重复栏目）。",
+    "2026-11-19 校准后首篇《说明文-抓语料》714 字，risk 0.0，conf 0.0857，是当前最低置信度。写法：三次失败（curl 000、URL 未转义、字数门槛过高）→ 真实统计 → 阈值调整 → 残留问题。",
+    "2026-11-25 外部研究：社区共识与本地朱雀样本冲突。句长均匀、段长均匀、短句多、名词化多、数字多都不是稳定判据；外部英文规则的 token 阈值不套中文汉字。",
+    "论坛有人工写作被 Pangram 判 100% AI 的实例，厂商假阳性率与基础率会影响解释；检测分数只表示该引擎、该版本、该时间对当前文本的观测。",
+    "非母语/二语和风格化写作容易被检测器误判；不靠故意错别字、病句或不规范标点降低分数。",
+    "中文正则只做候选提示：中文无空格、标点间隔、Unicode 变体会影响匹配；命中不等于语义成立。",
+    "外部项目把「拟人化喻体、空转引列表、段首悬空判断」列为弱信号；同段成簇才重写，不逐词替换。",
+    "单篇检测分数不能外推到文体：同一套措辞规则下，790字说明文过检而710字教程、676字虚构失败；记录当前检测器偏差，不写文体禁令。",
+    "跨验证边界：结构信号本地机检漏判 40%，只作提示；检测分数受版本、领域、分段、标签先验影响，不作交付判决；事实保真与逃避的关系因口径不同未有定论。",
+    "2026-11-25 三档位受控实验：同一 brief 下 risk=1.0/0.4584/0.6533，极差 0.5416；措辞层硬项三版全 0 仍不能收敛风险。",
+    "唯一通过本地数值门禁的样本 risk 最高；短句比、具体锚密度在 n=3 下与 risk 方向为正，不能当过检门槛。",
+    "模型差异中可编辑的是转述腔、行业词、对举、预告、训示、过程痕迹； detector 对整篇分布的响应属于残留项，只能实测。",
+    "83 条历史朱雀记录中 risk<0.20 仅 8.4%；机会样本上 N=3 的期望最小 risk 为 0.5454，N=5 为 0.3881，N=8 为 0.2468。",
+    "共享证据合同组三档位 risk 全 1.0、极差 0：方差变小但风险锁在最高值，不能把“收敛”误当“降分”。",
+    "裸“接下来”是步骤推进，不是第三方转述；“也就是说”“疑问”不是说话句。误报已修，不再拦这类正常措辞。",
+    "A 组三稿词面 3-gram 0.021-0.040，B 组共享合同 0.122-0.225；字面重复不能解释 B 组全部 risk=1.0，固定信息结构更可疑。",
+    "五候选中途稿多次被后台写作者覆盖，不能作为同版结论；最终八候选实测 6 版 risk=1.0、1 版 0.564、1 版 0.0，best-of-8 得到可交付稿。",
+    "本地排序器 58 样本留出：MSE 0.1313，Pearson 0.2373，三选一 0.3982、三选二 0.7071；仅略高于随机，不可外推为过检预测。",
+    "八候选中本地第一名真实 risk=1.0，第二名才是 risk=0.0；这说明预筛要保留至少 2 个名额。",
+    "人写感来自可核对信息链，不是文风形式；零度白描实测 0/10 通过，静态布景细节删掉不影响事件就是 AI 味的来源。"
+  ],
+  "edit_moves": [
+    {
+      "id": "break_parallel",
+      "label": "拆对称列表",
+      "action": "把三项排比 / 编号对称句改成散文，只留有依据的那一项或两项；不删教程步骤。",
+      "disabled_genres": [
+        "speech"
+      ],
+      "conflicts_with_functions": [
+        "instruct",
+        "list_spec"
+      ],
+      "source": "GPTZero 规避指南：打破对称结构",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "long_short_pair",
+      "label": "长短句相邻",
+      "action": "一个长句后接一句 4-8 字的短句，短句要承接得住，不为参差硬切。",
+      "disabled_genres": [
+        "academic",
+        "report",
+        "news"
+      ],
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "source": "GPTZero burstiness 说明 / 人类写作节奏",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "specific_verb",
+      "label": "换具体动词",
+      "action": "把「进行优化／提升效率／提供支撑」换成谁做了什么、在哪一步、结果是什么；找不到主体就删整句。",
+      "disabled_genres": [
+        "academic"
+      ],
+      "conflicts_with_functions": [
+        "define"
+      ],
+      "source": "语义重构而非同义替换（第三方检测原理描述）",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "drop_judgement",
+      "label": "删收束判断",
+      "action": "删掉「因此／总之／由此可见」引出的重复总结，让上一句的事实自己落地。",
+      "disabled_genres": [
+        "academic",
+        "report",
+        "opinion"
+      ],
+      "conflicts_with_functions": [
+        "argue",
+        "conclude"
+      ],
+      "source": "朱雀判断句密度 / 语义骨架描述",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "vague_to_source",
+      "label": "泛化换来源",
+      "action": "「研究表明／相关因素／各种方面」要么换成可指认的来源，要么删掉，别换成另一句泛化话。",
+      "disabled_genres": [
+        "academic"
+      ],
+      "conflicts_with_functions": [
+        "cite"
+      ],
+      "source": "检测原理：数据与引文模糊性",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "register_shift",
+      "label": "语体轻切换",
+      "action": "在同一段里让一句书面句和一句口语句相邻；不制造错别字、不整段变口语。",
+      "disabled_genres": [
+        "academic",
+        "report",
+        "news"
+      ],
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "source": "人类写作的 register shift / idiosyncratic phrasing",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "paragraph_shape",
+      "label": "段落不等长",
+      "action": "让段落长短不齐，别五段等长；一个点可以写两段，另一个点两句收住。",
+      "disabled_genres": [
+        "report",
+        "news",
+        "tutorial"
+      ],
+      "conflicts_with_functions": [
+        "instruct"
+      ],
+      "source": "GPTZero 五段式模板 / 段落长度方差",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "fragment_once",
+      "label": "留一处残句",
+      "action": "全篇留一处残句或连词开头的句子；正式文体与教程不用。",
+      "disabled_genres": [
+        "academic",
+        "report",
+        "news",
+        "tutorial"
+      ],
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "source": "人类写作 fragments / conjunction starts",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "concrete_not_number",
+      "label": "具体不等于数字",
+      "action": "补可指认的主体、动作与物件，而不是补数字；本批高风险稿数字密度最高仍 1.0。",
+      "disabled_genres": [],
+      "conflicts_with_functions": [
+        "report_metrics",
+        "cite"
+      ],
+      "source": "本地 12 篇实测反例",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "aside_once",
+      "label": "一处改口或旁白",
+      "action": "插入一处括号补充或「不对，是……」式的改口；别把改口写成解释自己的写作过程。",
+      "disabled_genres": [
+        "academic",
+        "report"
+      ],
+      "conflicts_with_functions": [
+        "formal_tone"
+      ],
+      "source": "人类写作修订痕迹 / 留余地",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "vary_openings",
+      "label": "句首不重复",
+      "action": "连续三句别用同一两个字开头；术语复现与步骤句除外。",
+      "disabled_genres": [
+        "report"
+      ],
+      "conflicts_with_functions": [
+        "define",
+        "instruct"
+      ],
+      "source": "句首多样性 sentence-starter diversity",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    },
+    {
+      "id": "keep_complication",
+      "label": "留住没解决的枝节",
+      "action": "保留一个没接上的话头或没派上用场的细节，不强行圆回中心论点。",
+      "disabled_genres": [
+        "tutorial",
+        "report",
+        "news"
+      ],
+      "conflicts_with_functions": [
+        "conclude",
+        "instruct"
+      ],
+      "source": "闲笔 / 人类思维跳跃；教程与报告必须给完整结论",
+      "limit": "一次只改一个变量；改完先过 fidelity 保真与文体功能，再实测；不编造经历、不写病句。"
+    }
+  ],
+  "sources": [
+    {
+      "name": "朱雀 AI 检测技术报告（第三方整理，非官方实现）",
+      "url": "https://www.sgpjbg.com/searchtag/26757622.html",
+      "used": "七维度：困惑度、爆发性、词汇多样性、句法复杂度、逻辑连贯性、情感波动、信息密度分布；AI 句长标准差 5-8 的说法。",
+      "trust": "第三方商业报告，具体数字未经官方确认，也未在本批中文样本上成立。"
+    },
+    {
+      "name": "朱雀 AI 率计算原理（第三方科普）",
+      "url": "https://www.xiaofamaoai.com/topic/808a968a.html",
+      "used": "判断句密度、词汇分布、结构模板化、语义骨架。",
+      "trust": "第三方科普，仅作维度线索。"
+    },
+    {
+      "name": "NotAI.AI: Explainable AI-Generated Text Detection",
+      "url": "https://arxiv.org/html/2603.05617",
+      "used": "type_token_ratio、hapax、max_freq_2/3/4gram、punctuation/comma/semicolon 等阈值与方向。",
+      "trust": "英文 token 口径，中文不直接套用；本批样本中多个维度方向相反。"
+    },
+    {
+      "name": "Multi-Layered Detection Framework（rule-based stylometry）",
+      "url": "https://www.researchsquare.com/article/rs-11093855/v1.pdf",
+      "used": "12 个无监督文体特征：sent_len_cv、TTR、hapax、adj_sim、burstiness、transition ratio 等。",
+      "trust": "英文实现；本 skill 改为汉字级近似。"
+    },
+    {
+      "name": "llm-stylometry（25 维纯 Python 文体计量）",
+      "url": "https://github.com/Hhhpraise/llm-stylometry",
+      "used": "25 维分类与「regex + 算术、无 NLP 库」的实现思路。",
+      "trust": "作者自报准确率 53.87%，恰好印证单变量分不开两类文本。"
+    },
+    {
+      "name": "GPTZero 官方：Perplexity 与 Burstiness",
+      "url": "https://gptzero.me/news/how-ai-detectors-work",
+      "used": "困惑度与爆发性的定义、长短句交替与语体切换的写作侧解释。",
+      "trust": "厂商公开说明，非引擎实现细节。"
+    },
+    {
+      "name": "watermarks-remover score_stylometry 解读",
+      "url": "https://blog.csdn.net/gitblog_01054/article/details/142474459",
+      "used": "MATTR 滑窗、burstiness CV 分段、30 词下限 / 100 词满权重的小样本衰减思路。",
+      "trust": "第三方源码解读；本 skill 以 100 汉字为稳定性下限。"
+    },
+    {
+      "name": "pystylometry（50+ 文体计量指标）",
+      "url": "https://github.com/craigtrim/pystylometry",
+      "used": "指标族清单：词汇多样性、n-gram 熵、文体一致性漂移、韵律。",
+      "trust": "需外部 NLP 依赖，本 skill 只取可纯标准库实现的维度。"
+    },
+    {
+      "url": "https://github.com/harshaneel/humanize",
+      "name": "harshaneel/humanize README：九杠杆、语料边界与不保证商业检测器",
+      "used": "外部研究，逐条标证据等级与采纳边界",
+      "trust": "项目自测/提示词阈值，不作中文硬规则"
+    },
+    {
+      "url": "https://github.com/yanstd888/humanizer-lint",
+      "name": "yanstd888/humanizer-lint README：风格检查器不是 AI 检测器",
+      "used": "外部研究，逐条标证据等级与采纳边界",
+      "trust": "可审计开源实现"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=50342487",
+      "name": "Hacker News 50342487：短促句必须与无目的歧义等信号共现",
+      "used": "外部研究，逐条标证据等级与采纳边界",
+      "trust": "论坛讨论"
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/6095812",
+      "name": "半月谈×知乎：AI 味的标准配方与误报边界",
+      "used": "外部研究，逐条标证据等级与采纳边界",
+      "trust": "媒体整理的社区观点"
+    }
+  ],
+  "probe_policy": {
+    "min_probes_for_downweight": 2,
+    "note": "同稿对照只能说明「这一次改动未伴随检测变化」，不构成全局因果结论。只有严格单维度变化（scope=single_dim）且 verdict=null_effect 才累计；累计到阈值只降权、不禁用，且按维度隔离。多维度同时变化的对照只存档，不作因果证据。",
+    "risk_key": "综合风险占比",
+    "conf_key": "整体置信度"
+  },
+  "controlled_probes": [
+    {
+      "doc": "random-elevator-mirror-20261117",
+      "at": "2026-11-17T16:45:57.217731+08:00",
+      "labels": [
+        "随机稿-电梯镜子-v1",
+        "随机稿-电梯镜子-v2"
+      ],
+      "text_identical": true,
+      "changed_dims": {
+        "single_sent_para": [
+          2,
+          6
+        ],
+        "para_len_cv": [
+          0.494,
+          0.716
+        ]
+      },
+      "scope": "multi_dim",
+      "risk": [
+        1.0,
+        1.0
+      ],
+      "risk_delta": 0.0,
+      "conf": [
+        0.5824,
+        0.5824
+      ],
+      "conf_delta": 0.0,
+      "verdict": "null_effect",
+      "usable_as_evidence": false,
+      "note": "只描述这次对照里读数与检测结果的对应关系；不是因果结论，也不预测分数。"
+    },
+    {
+      "doc": "random-elevator-mirror-20261117",
+      "at": "2026-11-17T16:45:57.226114+08:00",
+      "labels": [
+        "随机稿-电梯镜子-v1",
+        "随机稿-电梯镜子-v3"
+      ],
+      "text_identical": false,
+      "changed_dims": {
+        "de_density": [
+          3.85,
+          3.31
+        ],
+        "sent_len_cv": [
+          0.466,
+          0.468
+        ],
+        "short_sent_ratio": [
+          25.0,
+          8.3
+        ],
+        "single_sent_para": [
+          2,
+          0
+        ],
+        "hedge": [
+          2.56,
+          0.0
+        ],
+        "colloquial": [
+          28.21,
+          35.91
+        ],
+        "para_len_cv": [
+          0.494,
+          0.29
+        ],
+        "self_repair": [
+          5.13,
+          2.76
+        ],
+        "idle_line": [
+          7.1,
+          25.0
+        ],
+        "mattr": [
+          84.57,
+          87.0
+        ],
+        "hapax_ratio": [
+          55.5,
+          58.73
+        ],
+        "bigram_repeat": [
+          15.42,
+          11.08
+        ],
+        "trigram_repeat": [
+          5.15,
+          5.56
+        ],
+        "adj_overlap": [
+          5.47,
+          4.34
+        ],
+        "sent_len_sd": [
+          6.49,
+          7.06
+        ],
+        "char_entropy": [
+          7.144,
+          7.183
+        ],
+        "sent_entropy_cv": [
+          0.192,
+          0.185
+        ],
+        "punct_ratio": [
+          14.36,
+          13.81
+        ],
+        "comma_ratio": [
+          6.67,
+          6.63
+        ],
+        "clause_cv": [
+          0.464,
+          0.523
+        ],
+        "window_drift": [
+          0.05,
+          0.04
+        ],
+        "specificity": [
+          7.69,
+          2.76
+        ]
+      },
+      "scope": "multi_dim",
+      "risk": [
+        1.0,
+        1.0
+      ],
+      "risk_delta": 0.0,
+      "conf": [
+        0.5824,
+        0.9218
+      ],
+      "conf_delta": 0.3394,
+      "verdict": "multi_variable",
+      "usable_as_evidence": false,
+      "note": "只描述这次对照里读数与检测结果的对应关系；不是因果结论，也不预测分数。"
+    }
+  ],
+  "pass_gate": {
+    "version": "1.0.0",
+    "claim": "文本级规则只能提高命中率，不能保证过检。能保证的是门禁：同版实测 risk 达标才交付，不达标继续搜。",
+    "two_lines": {
+      "structure": "结构线决定值不值得送检，不决定能不能交付。",
+      "evidence": "证据线决定能不能交付：必须是同一份正文（逐字哈希一致）的真实检测结果。"
+    },
+    "structure_thresholds": {
+      "min_chars": 700,
+      "min_unresolved_digressions": 4,
+      "min_digression_ratio": 0.15,
+      "max_explain_ratio": 0.04,
+      "require_non_evaluative_ending": true,
+      "dialogue_unquoted_preferred": true
+    },
+    "structure_rule": "主线之外要有至少 4 条不回收的岔开：新角色、岔开动作、闲置物件。它们合计占正文 15% 以上，正文 700 字符以上。支线不解释、不呼应、不服务主题，也不在后文被回收或变成伏笔。",
+    "why_this_rule": "不是「多写细节」：等长静态描写 158 字仍是 1.0。不是「加长度」：651→809 字符仍 1.0。不是「去引号」：单独去引号仍 1.0。起作用的是不承载信息、不闭合因果的过程岔开；引号只是放大器，在支线足够时再去引号，0.6897 降到 0.3443。",
+    "evidence_thresholds": {
+      "risk_max": 0.5,
+      "hash_match": "sha256(正文.strip()) == 调用记录 submitted_sha256",
+      "chars_match": "len(正文.strip()) == 调用记录 submitted_chars"
+    },
+    "search_order": [
+      "删解释句与结尾评价，不动事实",
+      "加不回收支线到 4 条以上、占比 15% 以上",
+      "换骨架重写：改开场、改叙述者位置、改时间起点",
+      "回译候选：锁定术语/数字/否定/条件，回译后跑 fidelity",
+      "仍不达标就换选题或换材料，不硬交付、不假装过检"
+    ],
+    "experiments_20261118": [
+      {
+        "id": "e1",
+        "change": "v6 基线",
+        "chars": 651,
+        "risk": 1.0,
+        "conf": 0.8391
+      },
+      {
+        "id": "e2",
+        "change": "v6 逐字复现",
+        "chars": 651,
+        "risk": 1.0,
+        "conf": 0.8391
+      },
+      {
+        "id": "e3",
+        "change": "v6 + 称秤小分歧（27 字）",
+        "chars": 678,
+        "risk": 1.0,
+        "conf": 0.5653
+      },
+      {
+        "id": "e4",
+        "change": "v6 仅去对话引号",
+        "chars": 642,
+        "risk": 1.0,
+        "conf": 0.8378
+      },
+      {
+        "id": "e5",
+        "change": "v6 + 二维码交易段（50 字）",
+        "chars": 701,
+        "risk": 0.796,
+        "conf": 0.8094
+      },
+      {
+        "id": "e6",
+        "change": "v6 + 等长静态环境描写（158 字）",
+        "chars": 809,
+        "risk": 1.0,
+        "conf": 0.8296
+      },
+      {
+        "id": "e7",
+        "change": "v6 + 全部毛边，保留引号",
+        "chars": 796,
+        "risk": 0.6897,
+        "conf": 0.7539
+      },
+      {
+        "id": "e8",
+        "change": "v5 全毛边 + 去引号",
+        "chars": 787,
+        "risk": 0.3443,
+        "conf": 0.6743
+      },
+      {
+        "id": "e9",
+        "change": "v5 逐字复现",
+        "chars": 787,
+        "risk": 0.3443,
+        "conf": 0.6743
+      },
+      {
+        "id": "e10",
+        "change": "新题门禁卡 v1：3 条支线",
+        "chars": 561,
+        "risk": 1.0,
+        "conf": 0.5722
+      },
+      {
+        "id": "e11",
+        "change": "新题门禁卡 v2：6 条支线",
+        "chars": 817,
+        "risk": 0.3207,
+        "conf": 0.5171
+      }
+    ],
+    "measured_conclusion": "同稿内：毛边剂量增加，risk 单调下降 1.0→1.0→0.796→0.6897→0.3443；等长静态描写对照 1.0，证明不是长度或描写。跨稿：同一篇新稿从 561 字符/3 条支线 1.0 改到 817 字符/6 条支线 0.3207，证明规则可迁移。通过样本 2 篇、反例 3 篇，仍是经验阈值，不是概率保证。",
+    "variant_sampling": {
+      "why": "单版通过率低，改动方向也不单调：快递柜 933 字符 0.5541，再拆段加时间线到 958 字符，反而升到 0.7307。不能靠「再改一处」线性逼近。",
+      "policy": "同一题写 3 个结构不同的版本：A 记录体（一人一条时间线、对话不加引号）、B 调查体（我去问/查/量，结尾留一个没查清的点）、C 短段体（一句一段、物件动作推进）。三版先过 quality_gate，再全部送检，只取 risk ≤ 阈值且最低的一版。",
+      "on_all_fail": "换题材或换材料，不在原稿上继续磨。",
+      "measured_20261118": [
+        {
+          "topic": "卖废品（演练）",
+          "versions": 6,
+          "risks": [
+            0.3443,
+            0.5117,
+            0.7384,
+            0.7714,
+            1.0,
+            1.0
+          ],
+          "best": 0.3443
+        },
+        {
+          "topic": "配门禁卡",
+          "versions": 2,
+          "risks": [
+            1.0,
+            0.3207
+          ],
+          "best": 0.3207
+        },
+        {
+          "topic": "快递柜",
+          "versions": 3,
+          "risks": [
+            1.0,
+            0.5541,
+            0.7307
+          ],
+          "best": 0.5541
+        },
+        {
+          "topic": "电梯镜子",
+          "versions": 3,
+          "risks": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "best": 1.0
+        }
+      ],
+      "topic_baseline": "题材决定下限。网上写烂的科普题、通用评测、通用观点，三版都可能是 1.0；具体到这一次、这个人、这个摊子的题，才容易进低风险区。"
+    }
+  },
+  "quality_gate": {
+    "version": "1.0.0",
+    "purpose": "只拦硬缺陷，不给文章打分。过检规则会诱导注水凑长度、跑题凑支线，这里拦这些。",
+    "defects": [
+      "空转套话 ≥2 处（值得注意的是/综上所述/众所周知）",
+      "连续 3 句抽象判断且无具体锚（数字、专名、数字+量词）",
+      "相邻段复读（汉字 3-gram 相似度 ≥0.75）",
+      "平均句长 >32 或 <9 汉字",
+      "最长句 >75 汉字"
+    ],
+    "warnings": [
+      "空转套话 1 处",
+      "平均句长 >26 汉字",
+      "段落长度落差 >8 倍且最长段 >200 字",
+      "具体锚密度 <2/百字"
+    ],
+    "rule": "质量门禁 PASS 不等于写得好；检测 PASS 不等于可发。三者独立，事实与读者任务仍要人工看。",
+    "measured": "9 篇真实稿（含 risk 1.0 的失败稿）全部 PASS，说明它只当下限，不区分检测分数，也不评价文采。"
+  },
+  "genre_baseline": {
+    "note": "历史真实检测的最好成绩，不是预测。没有样本的文体写 null，按未验证处理。",
+    "narrative": {
+      "best": 0.0,
+      "samples": [
+        "相亲",
+        "辞职",
+        "修车"
+      ],
+      "note": "0.0 样本含真实经历与虚构（鞋柜 v7）；关键不是真实性，是叙述者有没有态度"
+    },
+    "explainer": {
+      "best": 0.186,
+      "samples": [
+        "云签到"
+      ],
+      "note": "有技术专名可到 0.186；通用消费品题 592 字仍 1.0（conf 0.9588）"
+    },
+    "tutorial": {
+      "best": 0.549,
+      "samples": [],
+      "note": "事故型过程记录 0.2241；改紧凑反弹 1.0"
+    },
+    "marketing": {
+      "best": 0.5474,
+      "samples": []
+    },
+    "opinion": {
+      "best": 1.0,
+      "samples": [],
+      "note": "没有低风险样本；此前 0.18 来自重复文件，已剔除"
+    },
+    "review": {
+      "best": 1.0,
+      "samples": []
+    },
+    "report": {
+      "best": null,
+      "samples": []
+    },
+    "academic": {
+      "best": null,
+      "samples": []
+    },
+    "news": {
+      "best": null,
+      "samples": []
+    },
+    "speech": {
+      "best": null,
+      "samples": []
+    },
+    "letter": {
+      "best": null,
+      "samples": []
+    },
+    "fiction": {
+      "best": null,
+      "samples": []
+    }
+  },
+  "iterative_pipeline": {
+    "version": "1.0.0",
+    "rule": "每轮只改 3-5 条针对具体句子的指令，改完立刻复评；涨分保留，掉分回滚，没有可改项就停。",
+    "rounds": 3,
+    "why": "同一篇稿子改三处，分数可能升也可能降：快递柜加支线降 0.45，再拆段反升 0.18。小步改、每步复评、只保留赢的那步，才能保证越改越好。开源界的自改进循环同样是小步变异、独立评分、只保留验证过的赢家、其余回滚。",
+    "separation": "内部质量分与检测风险是两条线。质量分高不代表过检，过检也不代表质量好。",
+    "measured_20261118": {
+      "topic": "远程办公观点文",
+      "scores": [
+        47.0,
+        95.0,
+        100.0
+      ],
+      "detections": [
+        {
+          "chars": 397,
+          "risk": 1.0,
+          "conf": 0.7149
+        },
+        {
+          "chars": 654,
+          "risk": 1.0,
+          "conf": 0.9535
+        }
+      ],
+      "conclusion": "质量分从 47 提到 100，检测仍 1.0；观点文无低风险样本。"
+    }
+  },
+  "narrator_voice": {
+    "version": "1.0.0",
+    "rule": "叙述者形态由文体自行决定：可以是第一人称亲历，也可以是第三人称客观记录。中性旁观不是 AI 的判据。",
+    "keep": [
+      "叙述者态度（可选，仅叙事/评论）",
+      "台词或对话（有就保留）",
+      "具体动作或物件"
+    ],
+    "drop": [
+      "为凑人称硬加的我",
+      "为凑态度硬加的情绪词",
+      "象征物（叙事）"
+    ],
+    "measured_20261118": {
+      "doc": "鞋柜",
+      "versions": [
+        {
+          "id": "v2",
+          "chars": 594,
+          "risk": 1.0,
+          "conf": 0.7823,
+          "change": "形态对齐"
+        },
+        {
+          "id": "v3",
+          "chars": 612,
+          "risk": 1.0,
+          "conf": 0.6473,
+          "change": "删论证细节"
+        },
+        {
+          "id": "v4",
+          "chars": 563,
+          "risk": 1.0,
+          "conf": 0.6433,
+          "change": "去象征、加失败动作"
+        },
+        {
+          "id": "v5",
+          "chars": 606,
+          "risk": 1.0,
+          "conf": 0.5784,
+          "change": "语体降级、书面词清零"
+        },
+        {
+          "id": "v6",
+          "chars": 660,
+          "risk": 1.0,
+          "conf": 0.5811,
+          "change": "补人名/年份/跑题"
+        },
+        {
+          "id": "v7",
+          "chars": 566,
+          "risk": 0.0,
+          "conf": 0.4669,
+          "change": "情绪开头+有态度+删静态描写"
+        }
+      ],
+      "conclusion": "前五版 conf 下降但判定不变；v7 换成有态度的叙述者才翻转。"
+    },
+    "revision_20261125": {
+      "experiment": "去人称对照：已过检稿(说明文-抓语料 risk=0.0)把全部我改成第三人称并删失败自述后，risk=0.0、人工1.00、conf=0.0566，比原稿更低。",
+      "form_only": "纯形式改写(打乱句长/段长/结尾停在物件)三篇仍全部 risk=1.0。",
+      "conclusion": "人称、代价、态度、句长齐不齐都不是 AI 判定变量；这些是内容或表层形式，不进硬规则。",
+      "kept": "只保留措辞层：第三方转述、语义转换、AI行业词、对举、数量预告、训示、同构排比。"
+    }
+  },
+  "human_standard": {
+    "measured_20261125": {
+      "low_risk_group": {
+        "count": 11,
+        "concrete_per_100": 5.46,
+        "connective": 0.1,
+        "quote_pairs": 0.55
+      },
+      "high_risk_group": {
+        "count": 39,
+        "concrete_per_100": 7.25,
+        "connective": 1.51,
+        "quote_pairs": 1.87
+      },
+      "note": "低风险组细节、连接词、引号都更少；差异在信息链能否核对，不在形式多寡。"
+    }
+  }
+}

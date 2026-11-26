@@ -1,0 +1,935 @@
+{
+  "schema": "de-ai-polish-external-research/1.0",
+  "version": "2.5.0",
+  "date": "2026-11-25",
+  "scope": "GitHub 项目、检测器官方文档/论文、论坛与社区讨论中关于 AI 文本检测和去 AI 味的公开说法。只吸收可迁移到中文写作的动作；不把英文 token 阈值、商业检测器分数或社区直觉写成必过规则。",
+  "evidence_scale": {
+    "A": "官方技术文档或论文原文，机制明确",
+    "B": "可审计的开源实现/README，规则可复核",
+    "C": "论坛高赞讨论、媒体整理的社区观点，只有线索价值",
+    "D": "营销页/个人博客/项目自测，只作提示词来源",
+    "L": "本地受控实验，样本量小，只给方向，不外推为通用阈值。"
+  },
+  "sources": [
+    {
+      "id": "GH-01",
+      "kind": "github",
+      "title": "blader/humanizer v4.0.0 SKILL.md",
+      "url": "https://github.com/blader/humanizer",
+      "evidence": "B",
+      "claim": "26 类 AI 写作模式；单个弱信号不机械触发编辑；改完必须核对姓名、数字、日期、引文、引用等事实。",
+      "action": "保持现有 humanizer 清单与事实核对流程；不新增单词触发的硬拦。",
+      "status": "已覆盖"
+    },
+    {
+      "id": "GH-02",
+      "kind": "github",
+      "title": "harshaneel/humanize README",
+      "url": "https://github.com/harshaneel/humanize",
+      "evidence": "D/B",
+      "claim": "九大杠杆：困惑度词选择、句长波动、删 hedge、结构扁平、具体性、语域、连贯过渡、标点规范、剥离助手腔。项目自己承认不保证通过商业检测器，表层风格是语料相关的。",
+      "action": "采用结构指纹、助手腔、空洞过渡与不可信具体性的检查；不采用每段几个意外词、每多少词一个短句、破折号固定上限等提示词阈值。",
+      "status": "部分新增"
+    },
+    {
+      "id": "GH-03",
+      "kind": "github",
+      "title": "MohamedAbdallah-14/unslop README",
+      "url": "https://github.com/MohamedAbdallah-14/unslop",
+      "evidence": "B",
+      "claim": "代码、URL、标题、frontmatter、表格、引用按字节保护；清理推理过程标签与 vague attribution；正式/法律文本提供弱化模式的开关。",
+      "action": "加入过程痕迹泄漏检查；保留事实、引用和结构化区域的保护；不采用自动切换成强观点人格的 full 模式。",
+      "status": "部分新增"
+    },
+    {
+      "id": "GH-04",
+      "kind": "github",
+      "title": "yanstd888/humanizer-lint README",
+      "url": "https://github.com/yanstd888/humanizer-lint",
+      "evidence": "B",
+      "claim": "明确声明是 style checker，不是 AI detector；1-2 个弱信号只警告，同段 3 个以上才影响评分；统计读数不是写作配额；短文本跳过节奏检查；中文分词边界受 ICU 影响。",
+      "action": "弱信号按簇处理；统计阈值只作读数；少于 8 句不做节奏结论；中文正则不声称语义精确。",
+      "status": "部分新增"
+    },
+    {
+      "id": "GH-05",
+      "kind": "github",
+      "title": "ICTMCG/Awesome-Machine-Generated-Text",
+      "url": "https://github.com/ICTMCG/Awesome-Machine-Generated-Text",
+      "evidence": "B",
+      "claim": "机器文本检测资料列表，强调语言、领域、生成器与时间分布对检测结果的影响。",
+      "action": "实验记录必须标语言×体裁×生成器×时间；单次分数不外推。",
+      "status": "已覆盖"
+    },
+    {
+      "id": "DET-01",
+      "kind": "official",
+      "title": "OpenAI: New AI classifier for indicating AI-written text",
+      "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/",
+      "evidence": "A",
+      "claim": "官方说明承认分类器准确性低，不能作为作者身份的决定性证据。",
+      "action": "skill 不输出作者身份概率，只报告检测观测。",
+      "status": "已覆盖"
+    },
+    {
+      "id": "DET-02",
+      "kind": "official",
+      "title": "GPTZero: How AI detectors work",
+      "url": "https://gptzero.me/news/how-ai-detectors-work",
+      "evidence": "A",
+      "claim": "困惑度与突发性是英文文本的概念性信号，依赖测量模型和语料。",
+      "action": "中文只保留离线代理读数，不换算 perplexity，不设达标阈值。",
+      "status": "已覆盖"
+    },
+    {
+      "id": "DET-03",
+      "kind": "official",
+      "title": "Turnitin LMS: Understanding similarity and AI detection scores",
+      "url": "https://help.turnitin.com/feedback-studio/turnitin-lms/similarity-and-ai-detection.htm",
+      "evidence": "A",
+      "claim": "AI 分数是排序分类，不是作者概率；单一特征不能证明 AI 生成；非母语写作可能误报。",
+      "action": "不把检测分数解释成人写概率；非母语/风格化文本必须人工复核。",
+      "status": "已覆盖"
+    },
+    {
+      "id": "DET-04",
+      "kind": "paper/vendor",
+      "title": "Pangram 4 technical overview",
+      "url": "https://www.pangram.com/blog/pangram-4-technical",
+      "evidence": "A/D",
+      "claim": "厂商报告极低假阳性率；支持者在实际使用中仍报告人工写作误报和二语写作者误报。",
+      "action": "厂商指标只作机制线索；不拿任何厂商宣称当本 skill 的通过保证。",
+      "status": "新增边界"
+    },
+    {
+      "id": "DET-05",
+      "kind": "paper",
+      "title": "Nature: AI detectors discriminate against non-native English writers",
+      "url": "https://www.nature.com/articles/d41586-025-01954-8",
+      "evidence": "A",
+      "claim": "检测系统对非母语写作者存在系统性不平等错误率。",
+      "action": "中文规则不能追求“写得更像母语者”；保持作者原有语域，不用故意错误换低分。",
+      "status": "新增边界"
+    },
+    {
+      "id": "DET-06",
+      "kind": "paper/repo",
+      "title": "eric-mitchell/detect-gpt 与 baoguangsheng/fast-detect-gpt",
+      "url": "https://github.com/eric-mitchell/detect-gpt",
+      "evidence": "A/B",
+      "claim": "DetectGPT 使用概率曲率；AUROC 与某篇文本的作者概率不是一回事；结果依赖采样/评分模型与领域。",
+      "action": "报告 AUROC 类指标时必须写条件；不把内部质量分叫 AI 概率。",
+      "status": "已覆盖"
+    },
+    {
+      "id": "FOR-01",
+      "kind": "forum",
+      "title": "Hacker News 50342487: Scored 100% on a Pangram of the first few paragraphs",
+      "url": "https://news.ycombinator.com/item?id=50342487",
+      "evidence": "C",
+      "claim": "读者点名的组合信号：连续短促句 + 无目的歧义 + 费力隐喻 + 无意义拟人 + 对琐事过度戏剧化。反例：海明威式短句、俄文原文/翻译、主题回收、检测误报。",
+      "action": "把短句从硬信号降级；新增隐喻删除测试、歧义回收测试、琐事戏剧化测试；不把 Pangram/任何单检测分数当作者证据。",
+      "status": "新增"
+    },
+    {
+      "id": "FOR-02",
+      "kind": "forum/blog",
+      "title": "Hacker News 49580939 / The revolt of the reader",
+      "url": "https://news.ycombinator.com/item?id=49580939",
+      "evidence": "C/D",
+      "claim": "读者反感的是认知负担和同一种声音：“and here's why that framing matters” 类套语、长词堆叠、无意义 not X but Y、把有效结构用在不该用的位置。评论指出这些结构本身并非永远错误。",
+      "action": "对举句只在纠正真实误解时保留；段落首句要承重；不同文章不套同一节奏模板。",
+      "status": "新增"
+    },
+    {
+      "id": "FOR-03",
+      "kind": "forum/media",
+      "title": "半月谈×知乎：AI味儿到底是一种什么味儿",
+      "url": "https://cbgc.scol.com.cn/news/6095812",
+      "evidence": "C",
+      "claim": "答主提到编资料编历史、不重要处细致而关键处空洞、奇怪位置专业词、翻译腔、虚假完美、分列表述与总分总。也有答主明确说句长方差、排比等特征会被模型学会，不能当长期铁律。",
+      "action": "禁止编造来源；具体性要落在可指认主体/动作；不故意写病句；句长与排比只作弱提醒。",
+      "status": "部分新增"
+    },
+    {
+      "id": "FOR-04",
+      "kind": "prompt/skill",
+      "title": "SkillMD: Gen Zhihu Article",
+      "url": "https://skillmd.com/skills/harzva/gen-zhihu-article",
+      "evidence": "D",
+      "claim": "同一平台文章也应在庖丁解牛、工具手账、工作流配方、热点快评等结构间切换，不每篇套同一节奏。",
+      "action": "结构指纹检查：连续多篇同骨架时换入口、换段落职能、换证据顺序，而不是换同义词。",
+      "status": "新增"
+    },
+    {
+      "id": "FOR-05",
+      "kind": "blog",
+      "title": "一眼假的AI文案 问题出在哪",
+      "url": "https://huohuahub.com/posts/ea940d48-b1be-4f40-bb0a-6023e2deaa53",
+      "evidence": "D",
+      "claim": "形容词成串、四字词连发、开头铺垫、结尾升华、删掉署名放谁号上都能发；建议删升华句和换具体画面。",
+      "action": "已有万能背景/套话收尾/推销腔覆盖；新增“署名删除测试”作为人工自检。",
+      "status": "部分新增"
+    },
+    {
+      "id": "EXP-CM-01",
+      "kind": "local_controlled_experiment",
+      "title": "同一 brief 三模型档位生成与朱雀实测（2026-11-25）",
+      "url": "local:定位验证/跨模型-v4.9/",
+      "evidence": "L",
+      "claim": "措辞层规则三版全部收敛，risk 仍差 0.5416；唯一数值门禁 PASS 稿风险最高。",
+      "action": "规则只承诺收敛可编辑差异；跨模型稳定靠多版采样+同版实测+哈希交付，不靠形式阈值。",
+      "status": "新增边界"
+    },
+    {
+      "id": "EXP-BON-01",
+      "kind": "local_meta_analysis",
+      "title": "83 条历史朱雀记录的 best-of-N 估计",
+      "url": "local:定位验证/best-of-n/",
+      "evidence": "L",
+      "claim": "单稿 risk<0.20 比例 8.4%；机会样本上 N=3/5/8 的期望最小 risk 依次为 0.5454/0.3881/0.2468。",
+      "action": "把多候选比选设为默认选版流程；N 增大收益递减，且不承诺任意新稿通过。",
+      "status": "新增方法"
+    },
+    {
+      "id": "EXP-CTR-01",
+      "kind": "local_controlled_experiment",
+      "title": "共享证据合同组三档位实测",
+      "url": "local:定位验证/跨模型合同-v4.11/",
+      "evidence": "L",
+      "claim": "固定事实、信息顺序和禁止新增项后，三档位 risk 全 1.0，极差 0；方差收敛但风险锁在最高值。",
+      "action": "合同只用于让版本可比，不能当降分规则；降风险仍靠多候选实测选版。",
+      "status": "新增边界"
+    },
+    {
+      "id": "EXP-DIV-01",
+      "kind": "local_analysis",
+      "title": "候选独立性读数与 A/B 组对照",
+      "url": "local:定位验证/候选独立性/",
+      "evidence": "L",
+      "claim": "共享合同让词面与形态更接近，但字面重复不足以解释三版全 1.0；固定信息结构才是主要风险。",
+      "action": "用结构方向生成候选，用 diversity.py 排除换皮；相似度读数不做过检门禁。",
+      "status": "新增边界"
+    },
+    {
+      "id": "EXP-N5-01",
+      "kind": "local_controlled_experiment",
+      "title": "旧手机恢复出厂设置题材的五候选比选",
+      "url": "local:定位验证/五候选-v4.12/",
+      "evidence": "L",
+      "claim": "八个独立结构方向的候选中，六版 risk=1.0、一版 0.564、一版 0.0；best-of-8 得到可交付稿。",
+      "action": "把 3→5→8 扩样写进默认流程；不得据单题材结果承诺 N=8 必过。",
+      "status": "已验证有效"
+    },
+    {
+      "id": "EXP-LOCAL-01",
+      "kind": "local_model",
+      "title": "58 样本本地风险排序器",
+      "url": "local:定位验证/本地校验/",
+      "evidence": "L",
+      "claim": "本地信号弱但方向正确：三选一 0.3982、三选二 0.7071；八候选预算 2 可命中唯一可交付稿。",
+      "action": "API 限额下用于候选预筛；不得替代朱雀实测和同版哈希门禁。",
+      "status": "新增能力"
+    }
+  ],
+  "new_rules": [
+    {
+      "id": "XR01",
+      "name": "段首零回指",
+      "level": "weak",
+      "check": "段首直接下判断或给建议，前 20 字没有承接上段的指代或具体对象。",
+      "fix": "把这一段真正讨论的对象或动作放到句首；不是每段都要加连接词。",
+      "source": "FOR-01",
+      "implementation": "humanizer-checklist.json: orphan_open"
+    },
+    {
+      "id": "XR02",
+      "name": "空转句引列表",
+      "level": "weak",
+      "check": "这里有/下面是/主要有/可以分为/以下几点 后接冒号，再逐条展开。",
+      "fix": "直接进入第一项，或把冒号前改成完整判断；教程与报告按功能保留。",
+      "source": "GH-02, FOR-03",
+      "implementation": "humanizer-checklist.json: empty_leadin"
+    },
+    {
+      "id": "XR03",
+      "name": "拟人化喻体",
+      "level": "weak",
+      "check": "把工具/流程比作智慧导师、可靠管家、沉默审查员等，且不增加信息。",
+      "fix": "删除喻体，直接说它做了什么；有具体职责时才保留。",
+      "source": "FOR-01, GH-02",
+      "implementation": "humanizer-checklist.json: personified_metaphor"
+    },
+    {
+      "id": "XR04",
+      "name": "过程痕迹泄漏",
+      "level": "hard",
+      "check": "正文残留 thinking/reasoning/Plan/Thought Process 等生成过程标签。",
+      "fix": "删除过程痕迹；需要保留推理时另存旁车文件，不进正文。",
+      "source": "GH-03",
+      "implementation": "humanizer-checklist.json: process_leak"
+    },
+    {
+      "id": "XR05",
+      "name": "弱信号按簇",
+      "level": "process",
+      "check": "同一段 1-2 个弱信号只警告，不改；3 个及以上才按簇重写该段。",
+      "fix": "不要为单个破折号、设问或比喻改整段。",
+      "source": "GH-04, GH-01",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR06",
+      "name": "结构指纹抗改写",
+      "level": "process",
+      "check": "词面检查全清但读起来仍是同一骨架：入口、段落职能、证据顺序和收尾方式都相同。",
+      "fix": "换问题入口、换段落职能、换证据顺序；只换同义词无效。",
+      "source": "GH-02, FOR-04",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR07",
+      "name": "信息增量测试",
+      "level": "manual",
+      "check": "删掉某段后，下一段是否仍然成立？若成立，这段只是在重复前文。",
+      "fix": "删除重复段，或改成提供新事实、新动作、新条件、新反驳。",
+      "source": "FOR-01, FOR-02",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR08",
+      "name": "隐喻删除测试",
+      "level": "manual",
+      "check": "删掉“像……一样/仿佛……”后意思是否几乎不变？是否只是把抽象事硬搬上桌、贴上标签？",
+      "fix": "不增加信息的隐喻删除；只在能解释人物状态或机制时保留。",
+      "source": "FOR-01",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR09",
+      "name": "歧义回收测试",
+      "level": "manual",
+      "check": "看似有深意的歧义句，是否在后文被主题或动作回收？",
+      "fix": "回收不了就写清主体和动作，不制造假深刻。",
+      "source": "FOR-01",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR10",
+      "name": "琐事戏剧化测试",
+      "level": "manual",
+      "check": "闹钟、天气、聊天消息、衣物褶皱等琐事是否全部被写成悬疑或命运转折？",
+      "fix": "把它们放进明确处境；没有共同指向就降低强度或删掉。",
+      "source": "FOR-01",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR11",
+      "name": "署名删除测试",
+      "level": "manual",
+      "check": "删掉署名后，这篇是否放到任何账号下都成立？",
+      "fix": "补作者真正知道的约束、取舍或边界；没有就降低断言强度，不编经历。",
+      "source": "FOR-05, FOR-03",
+      "implementation": "style-rules.json revision_rules"
+    },
+    {
+      "id": "XR12",
+      "name": "来源可指认",
+      "level": "process",
+      "check": "专家认为/研究表明/业内常见 等说法是否给出可核对来源。",
+      "fix": "点名来源或删；来源在引号中不算正文使用。",
+      "source": "FOR-03, GH-03",
+      "implementation": "已有 borrowed_authority，补 revision_rules 说明"
+    },
+    {
+      "id": "XR13",
+      "name": "对举纠错边界",
+      "level": "weak",
+      "check": "不是X而是Y 是否为了纠正真实误解。",
+      "fix": "只是加重语气就删；纠正误解才保留，并把 Y 的证据写出来。",
+      "source": "FOR-02",
+      "implementation": "已有 not_x_but_y，补 revision_rules 说明"
+    },
+    {
+      "id": "XR14",
+      "name": "段间职能轮换（审查提示，非门禁）",
+      "level": "observation",
+      "check": "连续多段是否在做同一件事：段首用可替换槽位（A列/C2/店员/第一位），且中间没有纠错、边界或验证段。",
+      "fix": "把其中一段换成不同职能：一条条件或例外、一处边界（哪些情况不适用）、一次可核对的验证，或一处外部说法的纠正。不删原内容，只换职能。",
+      "source": "PAPER-ROR(2608.26694), PAPER-IdeaLens(2610.06778), CN-520万字实测, WRITING-UNC/Purdue/汪曾祺/阿城, LOCAL-8样本",
+      "implementation": "verify_structure_signals.py 在 8 样本上命中 3/5 失败稿、漏判 2、误伤 0 → 只作人工审查提示，绝不做硬门禁。"
+    },
+    {
+      "id": "XR15",
+      "name": "轻度润色可能升分",
+      "level": "observation",
+      "check": "是否把'调句长/换语气/去书面连接词'当作降分手段。",
+      "fix": "不把轻度润色当降分路径。论文实测 L1 轻改在所有检测器两域 AUROC 全部≥L0；社区实测一段段改 AI 52%→59%。要改就改段落职能与信息顺序，不换皮。",
+      "source": "PAPER-2603.17522, CN-格子达实测, TOOL-Cheng2025",
+      "implementation": "revision_rules 说明 + SKILL.md 规则总表"
+    },
+    {
+      "id": "XR16",
+      "name": "结构≠格式",
+      "level": "observation",
+      "check": "所谓'改结构'是否其实只是换行、空行、段首缩进、空白串、标点样式。",
+      "fix": "结构指段落职能顺序与信息释放方式；格式指换行/空白/标点。两者分开：纯换行可反转 20-27% 判定说明格式伪影也强，但它不是可迁移写作规则。",
+      "source": "PAPER-2610.13583, PAPER-SlopShape v3, 厂商 Pangram4 上下文声明",
+      "implementation": "revision_rules 精确定义"
+    },
+    {
+      "id": "XR17",
+      "name": "可核查单元存活",
+      "level": "observation",
+      "check": "改写前后数字、日期、人名、机构名、引号内原文是否逐字保留。",
+      "fix": "改写后人工核对这些单元；11 个商业 humanizer 在 35-65% 文档里改动过它们，引文跨度改写率 67-78%。拿不准就问作者，不自行补齐。",
+      "source": "PAPER-2611.00359, TOOL-rehumanizetext, CN-少数派",
+      "implementation": "与现有 fidelity 流程合并，不新增硬脚本"
+    },
+    {
+      "id": "XR18",
+      "name": "数字要有比对、方法要可执行",
+      "level": "weak",
+      "check": "数字是否给出比较对象，方法是否说清怎么操作；'提升了效率/降低了风险'是否无参照。",
+      "fix": "把'提升效率'换成谁在什么场景下从 X 到 Y；把'风险降低策略/敏捷方法'换成具体第一步做什么。方向是可核对，不是多塞数字。",
+      "source": "PAPER-IdeaLens Table1 第2项",
+      "implementation": "revision_rules 弱提醒"
+    },
+    {
+      "id": "XR19",
+      "name": "主张有边界、代价要保留",
+      "level": "weak",
+      "check": "是否出现'永久/彻底/理想平衡/必将'等超出证据的说法；是否把限制与代价写成完美权衡。",
+      "fix": "补上适用条件、时间、范围；写出已知的代价和未解决问题。这是断言层的校准，不要求写作者在场或亲历。",
+      "source": "PAPER-IdeaLens Table1 第3、4项",
+      "implementation": "revision_rules 弱提醒"
+    },
+    {
+      "id": "XR20",
+      "name": "跨模型规则收敛边界",
+      "level": "hard",
+      "check": "是否把某一模型档位的句长、节奏、人称或细节密度写成通用规则。",
+      "fix": "只保留措辞层硬项；风格差异按文体功能处理，不做模型归因。",
+      "source": "EXP-CM-01",
+      "implementation": "revision_rules 硬提醒"
+    },
+    {
+      "id": "XR21",
+      "name": "数值区间不是过检预测",
+      "level": "hard",
+      "check": "是否用短句比、具体锚密度、段数等数值解释或预测 risk。",
+      "fix": "数值只作生成合同；诊断样本单独标注，不进入交付统计。",
+      "source": "EXP-CM-01",
+      "implementation": "revision_rules + SKILL 诊断例外"
+    },
+    {
+      "id": "XR22",
+      "name": "跨模型稳定只报方差",
+      "level": "weak",
+      "check": "是否声称某个模型或某条规则‘稳定过检’。",
+      "fix": "报告同一 brief 下 risk 与 conf 的方差、样本量和检测条件；不给稳定性承诺。",
+      "source": "EXP-CM-01",
+      "implementation": "revision_rules 弱提醒"
+    },
+    {
+      "id": "XR23",
+      "name": "多候选比选优先",
+      "level": "hard",
+      "check": "是否在单稿上反复微调，或只生成一个版本就交付。",
+      "fix": "同一 brief 生成 3 个候选并逐版实测；仍高风险时扩到 5-8 个，按真实 risk 选版。",
+      "source": "EXP-BON-01",
+      "implementation": "revision_rules + writing-policy.multi_candidate"
+    },
+    {
+      "id": "XR24",
+      "name": "证据合同不降风险",
+      "level": "hard",
+      "check": "是否把固定事实清单、固定信息顺序当成降低检测分数的手段。",
+      "fix": "合同只保证版本可比；风险必须由每版实测决定，合同组也可能全部高风险。",
+      "source": "EXP-CTR-01",
+      "implementation": "revision_rules + caveats"
+    },
+    {
+      "id": "XR25",
+      "name": "比选记录带哈希",
+      "level": "hard",
+      "check": "选出的稿子是否有同版 sha256 与候选检测记录。",
+      "fix": "用 screen.py --out 输出最优稿和 .selection.json；交付前用 pass_gate.py 复核。",
+      "source": "EXP-BON-01",
+      "implementation": "screen.py 哈希与选择记录"
+    },
+    {
+      "id": "XR26",
+      "name": "独立候选才算样本",
+      "level": "hard",
+      "check": "是否把同一稿换词当成多个候选，或只给所有版本同一事实清单与信息顺序。",
+      "fix": "用 candidates.py 变结构方向；用 diversity.py / screen.py --diversity 查换皮，近似重复不计入 N。",
+      "source": "EXP-DIV-01",
+      "implementation": "scripts/candidates.py + scripts/diversity.py"
+    },
+    {
+      "id": "XR27",
+      "name": "多样性读数不是过检判定",
+      "level": "weak",
+      "check": "是否把词面 Jaccard 或形态距离当成检测分数或交付门槛。",
+      "fix": "只用于排除机械换皮；真正独立性还取决于题材、证据和结构方向。",
+      "source": "EXP-DIV-01",
+      "implementation": "caveats + screen.py --diversity"
+    },
+    {
+      "id": "XR28",
+      "name": "候选全失败时扩样",
+      "level": "hard",
+      "check": "一批候选全未达阈值时是否回到旧稿反复改字。",
+      "fix": "按 writing-policy.multi_candidate 扩到 8 个独立候选，仍失败则换题材或如实不交付。",
+      "source": "EXP-N5-01",
+      "implementation": "revision_rules + writing-policy"
+    },
+    {
+      "id": "XR29",
+      "name": "本地预筛不是检测",
+      "level": "hard",
+      "check": "是否把 local_score 的数字写成检测分、AI 概率或交付结论。",
+      "fix": "只用于排序；交付必须有朱雀同版实测与 pass_gate。",
+      "source": "EXP-LOCAL-01",
+      "implementation": "scripts/local_score.py + screen.py --local-only"
+    },
+    {
+      "id": "XR30",
+      "name": "API 预算下限",
+      "level": "hard",
+      "check": "是否把预算压到 1，或把未送检候选标记为交付。",
+      "fix": "最低送本地前 2 名；skipped 候选只暂存，不交付。",
+      "source": "EXP-LOCAL-01",
+      "implementation": "screen.py --budget + writing-policy"
+    },
+    {
+      "id": "XR31",
+      "name": "信息链要可核对",
+      "level": "hard",
+      "check": "写之前是否有一条作者能逐项核对的事实链：时间、数量、顺序、失败与修正。纯编造场景即使细节再多也过不了检测。",
+      "fix": "先写信息链清单再动笔；没有可核对链条就换题材，不要在场景描写上补细节。",
+      "source": "HUMAN-STD-01",
+      "implementation": "人写感标准.md:一、二"
+    },
+    {
+      "id": "XR32",
+      "name": "细节从事件里长出来",
+      "level": "hard",
+      "check": "每处细节删掉后事件是否少一环。能删的细节是布景：日历停在七月、飞蛾撞玻璃、卷帘门积灰放任何文章里都成立。",
+      "fix": "删掉可删的布景，补上事件推进不可缺的一环，如失败原因、修正动作、代价。",
+      "source": "HUMAN-STD-02",
+      "implementation": "人写感标准.md:三"
+    },
+    {
+      "id": "XR33",
+      "name": "场景白描门禁不是写作目标",
+      "level": "hard",
+      "check": "是否为满足 transform.py scene 的 OTHER+RESPONSE 正则而改写句子（如反复用同一称谓作主语）。",
+      "fix": "停止正则驱动的句子改写。该门禁只测句法表层，达标与过检无关；zero_narrative 探针 0/10 通过。",
+      "source": "HUMAN-STD-03",
+      "implementation": "人写感标准.md:一、五"
+    },
+    {
+      "id": "XR34",
+      "name": "形式调参不投入",
+      "level": "hard",
+      "check": "是否靠加引号、加语气词、换人称、调句长、堆数字去追过检。",
+      "fix": "这些在跨文体实验里全被否决。发现自己在调形式就停笔，回去检查信息链。",
+      "source": "HUMAN-STD-04",
+      "implementation": "人写感标准.md:一"
+    }
+  ],
+  "rejected_or_downgraded": [
+    {
+      "claim": "句长越参差、段长越不齐越像真人",
+      "decision": "不设阈值",
+      "reason": "FOR-03 承认会被模型学会；本地 12 篇样本中高风险稿句长标准差反而高于低风险组；FOR-01 指出短促句本身是成熟人类风格。只保留观察读数。"
+    },
+    {
+      "claim": "多用第一人称、承认不知道、写失败经历",
+      "decision": "不作为规则",
+      "reason": "2026-11-25 去人称对照实验：过检稿全改第三人称并删失败自述后 risk 仍 0.0、conf 更低。内容强制会造成千篇一律。"
+    },
+    {
+      "claim": "数字和具体名词越多越像人",
+      "decision": "不作为规则",
+      "reason": "本地高风险稿具体标记密度最高 104.55/千字仍判 1.0；外部中文讨论也指出模型会造具体细节。具体指可指认主体与动作，不是堆数字。"
+    },
+    {
+      "claim": "破折号、设问、比喻、名词化、副词一律算 AI",
+      "decision": "降级为弱信号/观察",
+      "reason": "FOR-01/FOR-02/GH-04 均指出这些是正常人类写作手段；Pangram 高频误报与语域相关。只对成簇、无信息、错语境的命中提醒。"
+    },
+    {
+      "claim": "故意写错别字、病句、不规范标点",
+      "decision": "禁止",
+      "reason": "DET-05 指出检测错误率不平等；故意制造语言缺陷既不尊重读者，也不解决具体问题。"
+    },
+    {
+      "claim": "每段几个意外词、每 150 词一个短句、每 300 词一个破折号",
+      "decision": "不采用",
+      "reason": "GH-02 自承是提示词阈值，不是论文常量；中文汉字口径不可套英文 token 阈值。"
+    },
+    {
+      "claim": "商业检测器低假阳性率 = 作者身份证据",
+      "decision": "不采用",
+      "reason": "DET-01/DET-03/DET-04/DET-05：厂商指标、基础率和语域都会影响解释；论坛有人工写作误报实例。"
+    },
+    {
+      "claim": "第一人称/写作者在场是过检必要条件",
+      "decision": "否决",
+      "reason": "本地去人称实验 risk 0.0857→0.0566 反降；DetectorScope 的最强人类特征是句首'我'，但作者自己警告这类特征不泛化，是检测器偏差不是写作规则。"
+    },
+    {
+      "claim": "句长/段长数值阈值、破折号黑名单、比喻设问禁令",
+      "decision": "否决",
+      "reason": "629篇实测句长无差异、破折号模型间差 40-47 倍、人类设问 17 倍于 AI；cnAcademic 内部也自相矛盾；本地段长CV两组重叠。不做任何数值硬规则。"
+    },
+    {
+      "claim": "检测分数可作交付门槛",
+      "decision": "否决",
+      "reason": "5 个独立证据域反对：GPT-4.1 检测器对自己输出只有 6.89%；中文协作 AUROC 降 12%；StyleShield 可把检测率调到任意值；标签先验污染读者判断；抽三段送检从 12.86% 翻到 100%。"
+    },
+    {
+      "claim": "任何结构改写都有效",
+      "decision": "否决",
+      "reason": "arXiv:2505.14608 风格迁移让 Binoculars 79→92、DIPPER 让 FastDetectGPT 71→81；2610.18151 明说'失效的不是改写而是偶然的改写'。必须是针对性改深层统计/篇章结构，换皮式改写在 2026 会留下新签名。"
+    },
+    {
+      "claim": "事实保真与降分必然冲突",
+      "decision": "待定",
+      "reason": "口径分歧：ToolBench 测可核查单元存活率与逃避率无清晰关系（rho −0.46 CI 跨0），StyleShield 测 embedding 相似度 0.928 仍逃过检测器。embedding 相似 ≠ 事实保真，中文需分别测，不预设取舍。"
+    },
+    {
+      "claim": "本地数值区间能跨模型预测朱雀风险",
+      "decision": "rejected",
+      "reason": "三档位样本中唯一 preflight PASS 稿 risk=1.0，两份 REVISE 稿 risk=0.4584/0.6533；n=3 相关性不作因果。"
+    },
+    {
+      "claim": "固定证据合同能降检测风险",
+      "decision": "rejected",
+      "reason": "同一事实清单与信息顺序下三档位 risk 全 1.0；它只把方差压到 0，风险锁在最高值。"
+    },
+    {
+      "claim": "换皮稿能算独立候选",
+      "decision": "rejected",
+      "reason": "共享合同组三版字面阅读器不算重复，却因固定信息结构全部 risk=1.0；独立性必须在生成阶段按结构方向控制。"
+    },
+    {
+      "claim": "零度白描+不回收支线+停在物件上 = 像人写的文章",
+      "decision": "明确否决",
+      "reason": "zero_narrative 探针 risk=1.0/conf=0.9897、实测 0/10 通过；小说第一章三版按此写全 1.0；改为可核对信息链后 risk=0.0。"
+    }
+  ],
+  "failed_round_20261125": {
+    "samples": [
+      {
+        "piece": "v48-教程-日期拆列",
+        "genre": "tutorial",
+        "chars": 518,
+        "risk": 1.0,
+        "conf": 0.665
+      },
+      {
+        "piece": "v48-说明-纸箱纸屑",
+        "genre": "explainer",
+        "chars": 624,
+        "risk": 1.0,
+        "conf": 0.6497
+      },
+      {
+        "piece": "v48-叙事-废钥匙盒",
+        "genre": "fiction",
+        "chars": 595,
+        "risk": 1.0,
+        "conf": 0.5683
+      }
+    ],
+    "finding": "三篇都是全新题材、本地门禁 PASS、措辞层无硬项，仍全部 risk=1.0；共同变量是篇幅 518-624 字，落在外部研究指出的短文本不可靠区。",
+    "decision": "不回旧稿逐句磨。下一轮换全新题目，只提高篇幅与可核对信息锚，保持同一套措辞规则。"
+  },
+  "second_round_20261125": {
+    "samples": [
+      {
+        "piece": "v48b-教程-手机号核对",
+        "genre": "tutorial",
+        "chars": 710,
+        "risk": 1.0,
+        "conf": 0.8842,
+        "verdict": "REVISE"
+      },
+      {
+        "piece": "v48b-说明-纸巾沾水",
+        "genre": "explainer",
+        "chars": 790,
+        "risk": 0.3456,
+        "conf": 0.2007,
+        "human": 0.6544,
+        "verdict": "DELIVER"
+      },
+      {
+        "piece": "v48b-叙事-还书箱",
+        "genre": "fiction",
+        "chars": 676,
+        "risk": 1.0,
+        "conf": 0.5471,
+        "verdict": "REVISE"
+      }
+    ],
+    "finding": "同套措辞规则下，790 字说明文降到 0.3456；710 字教程和 676 字虚构仍 1.0。长度与信息锚是必要条件之一，不是充分条件；教程的公式/符号骨架和虚构的第三人称白描在当前朱雀分布下仍有高置信度风险。",
+    "decision": "不否定任何文体，也不为降分强加人称、失败或情绪。把教程/虚构的高风险记录为当前检测器的文体偏差，留给后续题材和材料实验。"
+  },
+  "validation": {
+    "principle": "规则只决定改哪里，不预测分数；验证用全新题材、跨文体、同版哈希和真实检测。",
+    "length_floor": "用于朱雀送检的正文默认不少于 700 字；低于 600 字的结果只记观测，不作为交付判决。依据：厂商文档指出短文本统计不稳定；本轮三篇 518-624 字全部 risk=1.0。",
+    "protocol": [
+      "生成前先随机抽 3 个不同文体和 3 个从未用于实验的题材",
+      "每篇只用措辞层负面清单与新增人工测试，不强制人称、态度、失败或数字密度",
+      "本地 preflight/quality_gate 通过后，每篇送检一次，保存原始 JSON 与提交哈希",
+      "pass_gate 只用同版证据判交付；不拿旧稿结果代表新稿"
+    ],
+    "cross_validation_20261125": {
+      "source_count": 35,
+      "evidence_domains": [
+        "2026论文",
+        "GitHub项目",
+        "中文学术",
+        "厂商技术页",
+        "写作学理论",
+        "中文社区实测",
+        "本地离线样本"
+      ],
+      "principle": "同一底层语料多次转述只算1票；证据域分开计；任何单一信号不足以判定。",
+      "matrix_file": "定位验证/跨文体-v4.7/evidence-ledger-20261125.md",
+      "local_check": "verify_structure_signals.py 命中 3/5 失败稿、漏判 2、误伤 0 → 结构信号只作审查提示。"
+    }
+  },
+  "third_round_20261125_cross_validation": {
+    "protocol": "v4.9规则落地后，三篇全新题材、700字以上、措辞层硬项与清单命中均为0；preflight的REVISE仅来自风格数值区间，按规则不凑数字改稿。",
+    "results": [
+      {
+        "genre": "explainer",
+        "topic": "菜市场塑料袋称重",
+        "chars": 956,
+        "risk": 1.0,
+        "conf": 0.9999
+      },
+      {
+        "genre": "opinion",
+        "topic": "快递驿站收费",
+        "chars": 934,
+        "risk": 0.5675,
+        "conf": 0.6273
+      },
+      {
+        "genre": "narrative",
+        "topic": "修伞摊旧伞骨",
+        "chars": 1019,
+        "risk": 0.738,
+        "conf": 0.9999
+      }
+    ],
+    "finding": "本轮规则未带来提升；说明文 risk=1.0/conf=0.9999 为历轮最差。检测器把全文聚合成单一 segment，看不到内部分段差异。",
+    "decision": "不拿旧稿改字重试；记录为失败样本。结构信号继续只作审查提示，不升级为门禁；风格数值区间不强行凑。",
+    "raw": "定位验证/交叉验证-v4.9/*-朱雀结果.json"
+  },
+  "cross_model_20261125": {
+    "protocol": "同一 brief（说明文·雨水篦子的孔为什么不留大一点）、同一禁止项、不同模型档位；正文单独存档并算 sha256；朱雀同版检测一次。",
+    "results": [
+      {
+        "model": "当前会话默认档位",
+        "chars": 897,
+        "preflight": "PASS",
+        "risk": 1.0,
+        "conf": 0.7348,
+        "human": 0.0
+      },
+      {
+        "model": "lite 档位",
+        "chars": 1226,
+        "preflight": "REVISE（数值区间）",
+        "risk": 0.4584,
+        "conf": 0.3278,
+        "human": 0.5416
+      },
+      {
+        "model": "reasoning 档位",
+        "chars": 1243,
+        "preflight": "REVISE（数值区间）",
+        "risk": 0.6533,
+        "conf": 0.6215,
+        "human": 0.3467
+      }
+    ],
+    "finding": "risk 极差 0.5416、conf 极差 0.4070；硬缺陷、清单硬项、第三方转述、AI 强信号、训示、数量预告、对举三版全部为 0。",
+    "decision": "规则只能缩短可编辑的模型习惯差异，不能保证跨模型稳定；不得据 n=3 新增长度、短句比或锚密度硬规则。",
+    "raw": "定位验证/跨模型-v4.9/"
+  },
+  "multi_candidate_20261125": {
+    "protocol": "盘点工作区 83 条朱雀记录，按同版摘要去重；用固定随机种子从经验分布抽样 N 个候选，取最小 risk 重复 20000 次。",
+    "results": [
+      {
+        "n": 1,
+        "expected_min_risk": 0.8065,
+        "p_min_below_0_20": 0.084
+      },
+      {
+        "n": 2,
+        "expected_min_risk": 0.6548,
+        "p_min_below_0_20": 0.1603
+      },
+      {
+        "n": 3,
+        "expected_min_risk": 0.5454,
+        "p_min_below_0_20": 0.2311
+      },
+      {
+        "n": 5,
+        "expected_min_risk": 0.3881,
+        "p_min_below_0_20": 0.3522
+      },
+      {
+        "n": 8,
+        "expected_min_risk": 0.2468,
+        "p_min_below_0_20": 0.5071
+      }
+    ],
+    "finding": "历史样本 risk<0.20 比例 8.4%；N 从 1 扩到 8，期望最小 risk 从 0.8065 降到 0.2468。",
+    "decision": "多候选比选是可执行方法，但样本异质且 N 越大收益递减；不得把它写成通过保证。",
+    "raw": "定位验证/best-of-n/"
+  },
+  "evidence_contract_20261125": {
+    "protocol": "同一新题材、固定事实清单、固定信息顺序、禁止新增；三模型档位逐版送检一次。",
+    "results": [
+      {
+        "model": "默认",
+        "risk": 1.0,
+        "conf": 0.9935
+      },
+      {
+        "model": "lite",
+        "risk": 1.0,
+        "conf": 0.9999
+      },
+      {
+        "model": "reasoning",
+        "risk": 1.0,
+        "conf": 0.9999
+      }
+    ],
+    "finding": "risk 极差从 A 组 0.5416 降到 0，但三版都锁在 risk=1.0。",
+    "decision": "合同能收敛输入差异，不能降风险；只能作为比选 Preparation，不作为降分规则。",
+    "raw": "定位验证/跨模型合同-v4.11/"
+  },
+  "candidate_independence_20261125": {
+    "protocol": "用 diversity.py 计算汉字 3-gram Jaccard、段首重合、句长/段长形态距离；对 A/B 两组三稿逐对比对。",
+    "results": {
+      "A_lexical": [
+        0.021,
+        0.023,
+        0.04
+      ],
+      "B_lexical": [
+        0.122,
+        0.13,
+        0.225
+      ],
+      "finding": "B 组更同构但都未达换皮阈值；固定信息结构是更可疑的锁死原因。"
+    },
+    "decision": "相似度读数只排机械重复；候选生成必须换结构方向。",
+    "raw": "定位验证/候选独立性/报告.md"
+  },
+  "best_of_eight_20261125": {
+    "protocol": "同一题材、8 个结构方向候选，逐版 preflight（均为诊断样本）后用 screen.py --diversity --rep 1 比选，最优稿生成同版证明并过 pass_gate。",
+    "results": [
+      {
+        "name": "draft-1",
+        "risk": 1.0,
+        "conf": 1.0
+      },
+      {
+        "name": "draft-2",
+        "risk": 1.0,
+        "conf": 1.0
+      },
+      {
+        "name": "draft-3",
+        "risk": 1.0,
+        "conf": 1.0
+      },
+      {
+        "name": "draft-4",
+        "risk": 0.564,
+        "conf": 0.534
+      },
+      {
+        "name": "draft-5",
+        "risk": 1.0,
+        "conf": 1.0
+      },
+      {
+        "name": "draft-6",
+        "risk": 0.0,
+        "conf": 0.356
+      },
+      {
+        "name": "draft-7",
+        "risk": 1.0,
+        "conf": 1.0
+      },
+      {
+        "name": "draft-8",
+        "risk": 1.0,
+        "conf": 1.0
+      }
+    ],
+    "finding": "best-of-8 最小 risk=0.0，draft-6 同版哈希一致，pass_gate=DELIVER；五个早期候选的中途稿曾被后台覆盖，不作为同版样本。",
+    "decision": "3→5→8 扩样有效，但这是单题材实测；不得承诺 N=8 必过，交付仍须同版实测与哈希门禁。",
+    "raw": "定位验证/五候选-v4.12/screen-result-8.txt"
+  },
+  "local_prefilter_20261125": {
+    "protocol": "58 个同版朱雀结果+正文配对；13 特征岭回归；留一交叉验证；三选一/三选二抽样 20000 次。",
+    "evaluation": {
+      "samples": 58,
+      "loo_mse": 0.1313,
+      "pearson": 0.2373,
+      "top1_of_3": 0.3982,
+      "top2_of_3": 0.7071,
+      "random_top1": 0.3333,
+      "random_top2": 0.6667
+    },
+    "eight_candidate_case": {
+      "local_top2": [
+        "draft-7",
+        "draft-6"
+      ],
+      "actual_risk": {
+        "draft-7": 1.0,
+        "draft-6": 0.0
+      },
+      "api_saved": 6,
+      "finding": "预算 2 命中可交付稿；预算 1 会漏掉。"
+    },
+    "decision": "本地模型只排序；最低预算 2；未送检候选不得交付。",
+    "raw": "定位验证/本地校验/local-prefilter-report.md"
+  },
+  "human_standard_20261125": {
+    "protocol": "通读 dataset.json 中 11 篇 risk<0.4 的真实样本，对比 39 篇 risk>=0.9 样本的特征均值；结合检测器探针与跨文体否决实验；按提炼标准重写小说第一章并送检。",
+    "evidence": [
+      "低风险组具体锚 5.46/百字，高风险组 7.25 —— 堆细节是反方向",
+      "低风险组连接词 0.10，高风险组 1.51 —— 事件顺序推进优于因果串联",
+      "低风险组引号对话 0.55，高风险组 1.87 —— 加引号不是变量",
+      "去人称实验 risk 0.0857→0.0566，人称不是变量",
+      "zero_narrative 探针 0/10 通过，零度白描被判死"
+    ],
+    "finding": "真正跟分数走的是内容里的具体信息链（选题质量），不是人称、态度、句长、引号、情绪词或支线比例。",
+    "case": {
+      "failed": "小说第一章三版（孩子修怀表）：编场景摆布景，risk 全 1.0，conf 0.60-0.72",
+      "passed": "按信息链重写（修三次：游丝误判→头发卡齿轮→发条盒锈死，含上弦走时、取表、擦不掉的链痕）：509 字符，risk=0.0/conf=0.415，pass_gate 达标",
+      "sha256": "108a29f02ae7babec86d8815e3d6fa5d57447e1a7bc5cb4a02a359271dbac205",
+      "raw": "定位验证/小说第一章-停针/chapter1-v2.txt"
+    },
+    "decision": "文风形式不写进规则；写前先核信息链，细节必须长在事件上。"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "engine": "zhuque",
+  "engine_label": "朱雀 v1（2026-11 观测）",
+  "note": "朱雀大版本更新时改 engine_label 并把下面几个阈值重估；旧数据不会被删，但会按 half_life 衰减。",
+  "half_life_days": 90,
+  "decay_note": "权重 = 0.5^(age_days/half_life)。90 天前的数据算半条，180 天前算四分之一条。寓意：检测器会变，越老的经验越不可靠，但不是作废。",
+  "min_n_for_A": 1,
+  "min_n_strong": 3,
+  "min_n_eff_for_A": 0.75,
+  "pass_risk": 0.20,
+  "warn_risk": 0.50,
+  "conf_band": {
+    "stable": 0.20,
+    "edge": 0.40,
+    "neighbor": 0.60
+  },
+  "genres": ["narrative", "fiction", "explainer", "tutorial", "opinion", "report",
+             "marketing", "news", "academic", "speech", "review", "correspondence", "custom"],
+  "methods": ["one_shot", "iteration", "backtranslate", "skeleton_rebuild", "unknown"]
+}

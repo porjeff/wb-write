@@ -1,0 +1,513 @@
+{
+  "schema": 1,
+  "version": "1.1.0",
+  "basis": "本地朱雀实测 35 条检测记录 + 12 篇独立稿的写作方式体检 + 6 版同稿分段原始响应。描述观测到的文本特征与结果的关系，不是引擎内部实现，也不是过检公式；写作方式规则见 data/style-rules.json。",
+  "mechanism": [
+    "分段独立判定：响应带 segment_labels，同一篇前半段与后半段可给出不同 label 和 conf。全文比例是各段加权，不能拿一处判定代表全篇。",
+    "连续观测量：人工占比 / 疑似占比是 0-1 连续值，不是二值通过。本轮六版从 0.0 到 0.6557 连续变化。",
+    "局部敏感：历史上把「表格下面」改成「补了一句」净少 5 字，risk 0.186 翻到 0.428；补回位置词又回到 0.186。同一稿改几字会翻转。",
+    "静态铺陈与动态交互：v3 前半段（静态设定、清单、议价）conf 0.5585 判疑似，后半段（动作、递书、无人接话）conf 0.3457 判人工。",
+    "密度非充分：复盘稿把具体合计从 13.5 堆到 34.2、抽象句占比压到 0，仍是 1.0。品类名词堆砌不产生唯一指称。",
+    "长度非单调：同稿 972→1.0、949→0.7714、873→0.7384、849→0.5117、635→0.3443、510→1.0。压缩到历史过线稿长度反而回到 1.0。",
+    "文体功能不可牺牲：教程的步骤与成功条件、报告的指标口径与完整结论、学术的引用与限定语，删掉可能改变特征，也同时毁掉文章。"
+  ],
+  "dimensions": {
+    "telling": {
+      "label": "讲述句占比",
+      "signal": "transform.scene",
+      "direction": "lower",
+      "base_weight": 1.0,
+      "evidence": "叙事样本：过线稿 0-2.4%，1.0 稿 16.4-65%；六版同稿全部为 0% 仍出现 0.3443-1.0",
+      "conflicts_with_functions": [
+        "explain",
+        "instruct",
+        "argue",
+        "report_metrics",
+        "cite",
+        "formal_tone"
+      ],
+      "note": "收紧的是作者站出来解释/评价/总结，不是删掉文体必须的解释。冲突时该维度禁用。"
+    },
+    "static_setup": {
+      "label": "静态铺陈占比",
+      "signal": "rules.static_ratio",
+      "direction": "lower",
+      "base_weight": 0.9,
+      "evidence": "v3 分段：静态设定前半段判疑似 conf 0.5585，动态交互后半段判人工 conf 0.3457",
+      "conflicts_with_functions": [
+        "list_spec",
+        "define",
+        "report_metrics"
+      ],
+      "note": "启发式指标：物件句里没有动作或对话的比例。规格表与定义段不适用。"
+    },
+    "unique_reference": {
+      "label": "唯一指称",
+      "signal": "transform.scene",
+      "direction": "higher",
+      "base_weight": 0.85,
+      "evidence": "云签到 0.186 靠「表格的最后一行」；「包、水杯、雨伞」是品类，堆到 34.2 仍 1.0",
+      "conflicts_with_functions": [],
+      "note": "跨文体通用：把结论挂在可指认的位置、状态、原话上，而不是泛指。"
+    },
+    "other_reaction": {
+      "label": "他者反应句",
+      "signal": "transform.scene",
+      "direction": "higher",
+      "base_weight": 0.8,
+      "evidence": "三篇 0.0 叙事稿 4-9 句；同期 1.0 稿全部为 0",
+      "conflicts_with_functions": [
+        "report_metrics",
+        "cite"
+      ],
+      "note": "只适用于有人的场景。报告、学术、说明文不强求，强行加人物会编造。"
+    },
+    "time_anchor": {
+      "label": "时间锚密度",
+      "signal": "transform.anchors",
+      "direction": "higher",
+      "base_weight": 0.6,
+      "evidence": "过线叙事稿 9-23/千字；但复盘稿 11.2 达标仍 1.0，属必要非充分",
+      "conflicts_with_functions": [
+        "cite",
+        "formal_tone"
+      ],
+      "note": "公文与学术不靠口语时间词；该维度在这些文体自动降权。"
+    },
+    "abstract_ratio": {
+      "label": "抽象句占比",
+      "signal": "transform.anchors",
+      "direction": "lower",
+      "base_weight": 0.6,
+      "evidence": "过线稿 0-7.3%，1.0 稿 13-26%；但抽象句本身是学术与报告的功能",
+      "conflicts_with_functions": [
+        "argue",
+        "cite",
+        "formal_tone",
+        "define"
+      ],
+      "note": "不用它否决议论、定义和学术表述。"
+    },
+    "sentence_len": {
+      "label": "均句长",
+      "signal": "transform.anchors",
+      "direction": "lower",
+      "base_weight": 0.45,
+      "evidence": "过线稿 12-17，1.0 稿 21-24；仅为校准参考",
+      "conflicts_with_functions": [
+        "formal_tone",
+        "cite"
+      ],
+      "note": "不强凑长短句比例，学术长句不因该维度被拆。"
+    },
+    "length": {
+      "label": "全篇长度",
+      "signal": "transform.count_cjk",
+      "direction": "band",
+      "base_weight": 0.5,
+      "evidence": "六版同稿非单调，510 字与 972 字都是 1.0，635 字最低 0.3443",
+      "conflicts_with_functions": [
+        "report_metrics",
+        "cite"
+      ],
+      "note": "只给按文体的参考区间与敏感性提醒，绝不当作线性调分旋钮。"
+    },
+    "closure": {
+      "label": "结尾收束",
+      "signal": "transform.scene",
+      "direction": "lower",
+      "base_weight": 0.7,
+      "evidence": "三篇 0.0 叙事稿结尾均停在动作；但教程、报告、评测必须有完整结论",
+      "conflicts_with_functions": [
+        "conclude",
+        "actionable_ending",
+        "complete_ending",
+        "salutation"
+      ],
+      "note": "只在叙事/小说类生效。其他文体禁用，删结尾违反功能。"
+    }
+  },
+  "functions": {
+    "explain": "解释机制与因果",
+    "instruct": "步骤、前提与成功条件",
+    "argue": "论证与评价",
+    "conclude": "完整结论",
+    "actionable_ending": "可执行的收尾",
+    "complete_ending": "明确的收束",
+    "report_metrics": "指标口径、数字与单位",
+    "cite": "引用、方法、披露与不确定性",
+    "formal_tone": "正式语体与术语",
+    "define": "定义与规格清单",
+    "list_spec": "规格或参数清单",
+    "persuade": "主张与出处",
+    "narrate": "人物、时序与对话",
+    "quote": "原话引用",
+    "personal_voice": "作者声音与呼告",
+    "salutation": "称谓与落款"
+  },
+  "genre_profiles": {
+    "narrative": {
+      "protect": [
+        "narrate",
+        "quote"
+      ],
+      "disabled": {},
+      "focus": [
+        "telling",
+        "static_setup",
+        "other_reaction",
+        "unique_reference",
+        "closure"
+      ],
+      "length_band": [
+        400,
+        900
+      ],
+      "strategy": "收紧作者解释与收束，靠他者动作、短对话和唯一位置承载；这是叙事的写法，不外推给其他文体。"
+    },
+    "fiction": {
+      "protect": [
+        "narrate",
+        "quote"
+      ],
+      "disabled": {},
+      "focus": [
+        "telling",
+        "static_setup",
+        "other_reaction",
+        "unique_reference"
+      ],
+      "length_band": [
+        400,
+        1200
+      ],
+      "strategy": "同叙事，但允许虚构情节；必须标注虚构，不冒充真实经历或实测。"
+    },
+    "explainer": {
+      "protect": [
+        "explain",
+        "define",
+        "conclude"
+      ],
+      "disabled": {
+        "telling": "说明文的解释是功能，不能按叙事阈值删",
+        "closure": "说明文需要完整结论"
+      },
+      "focus": [
+        "static_setup",
+        "unique_reference",
+        "abstract_ratio"
+      ],
+      "length_band": [
+        600,
+        1600
+      ],
+      "strategy": "解释保留，把定义挂在具体对象、位置或一次操作上；减少开头静态清单，用动作带出设定。"
+    },
+    "tutorial": {
+      "protect": [
+        "instruct",
+        "conclude"
+      ],
+      "disabled": {
+        "telling": "步骤解释是教程功能",
+        "closure": "教程必须给完整结论与成功条件",
+        "static_setup": "步骤与规格清单本身是静态列举",
+        "other_reaction": "教程不靠人物场景，强行加人会编造",
+        "length": "教程长度由步骤数决定，不按检测区间裁"
+      },
+      "focus": [
+        "unique_reference",
+        "abstract_ratio",
+        "length"
+      ],
+      "length_band": [
+        600,
+        1800
+      ],
+      "strategy": "把泛泛建议换成条件判断和可执行操作；例子写失败情形、具体位置和实际结果，不删步骤、不拆编号、不砍成功条件。"
+    },
+    "opinion": {
+      "protect": [
+        "argue",
+        "conclude",
+        "personal_voice"
+      ],
+      "disabled": {
+        "telling": "观点文必须讲道理，不能删论证",
+        "closure": "观点文有收束"
+      },
+      "focus": [
+        "unique_reference",
+        "static_setup",
+        "other_reaction"
+      ],
+      "length_band": [
+        600,
+        1500
+      ],
+      "strategy": "论点挂在可指认的事件、人物原话或具体位置上；允许评价，但每段至少一处唯一指称，不用纯抽象推演支撑全篇。"
+    },
+    "report": {
+      "protect": [
+        "report_metrics",
+        "conclude",
+        "cite",
+        "formal_tone"
+      ],
+      "disabled": {
+        "telling": "报告的因果与口径说明是功能",
+        "closure": "报告必须给完整结论",
+        "abstract_ratio": "专业术语与克制表述必要",
+        "sentence_len": "报告长句常见",
+        "other_reaction": "报告不靠人物场景",
+        "time_anchor": "报告不靠口语时间词"
+      },
+      "focus": [
+        "unique_reference",
+        "static_setup"
+      ],
+      "length_band": [
+        800,
+        3000
+      ],
+      "strategy": "指标口径不动；把来源写成具体文档位置、表格行或版本，而不是「相关资料显示」。不为拟人化删限定语和条件。"
+    },
+    "marketing": {
+      "protect": [
+        "persuade",
+        "cite",
+        "complete_ending"
+      ],
+      "disabled": {
+        "telling": "主张与出处说明必要",
+        "closure": "宣传稿有明确收束"
+      },
+      "focus": [
+        "unique_reference",
+        "static_setup",
+        "length"
+      ],
+      "length_band": [
+        500,
+        1400
+      ],
+      "strategy": "围绕读者的一项任务展开，展示有出处的原句/改句或一次实际操作，不依次罗列全部功能，不编使用时长。"
+    },
+    "news": {
+      "protect": [
+        "narrate",
+        "quote",
+        "report_metrics",
+        "conclude"
+      ],
+      "disabled": {
+        "telling": "背景交代是功能",
+        "closure": "新闻有完整事实链"
+      },
+      "focus": [
+        "unique_reference",
+        "static_setup"
+      ],
+      "length_band": [
+        400,
+        1600
+      ],
+      "strategy": "时间、地点、人物、原话写具体；少用评价性副词，不补没有来源的现场细节。"
+    },
+    "academic": {
+      "protect": [
+        "cite",
+        "formal_tone",
+        "define",
+        "conclude",
+        "report_metrics"
+      ],
+      "disabled": {
+        "telling": "论证与术语解释是功能",
+        "closure": "学术必须有结论",
+        "abstract_ratio": "抽象表述必要",
+        "sentence_len": "学术长句常见",
+        "other_reaction": "不靠人物场景",
+        "time_anchor": "不靠口语时间词"
+      },
+      "focus": [
+        "unique_reference"
+      ],
+      "length_band": [
+        1500,
+        8000
+      ],
+      "strategy": "保留方法、引用、披露与不确定性；不伪造研究过程，不为拟人化删限定语、条件或引用。"
+    },
+    "speech": {
+      "protect": [
+        "personal_voice",
+        "complete_ending",
+        "quote"
+      ],
+      "disabled": {
+        "telling": "演讲的呼告与观点表达是功能",
+        "closure": "演讲有收束"
+      },
+      "focus": [
+        "other_reaction",
+        "unique_reference",
+        "static_setup"
+      ],
+      "length_band": [
+        600,
+        2500
+      ],
+      "strategy": "用现场的人与原话替代排比句；保留对听众的称呼，不把口语稿改成说明文。"
+    },
+    "review": {
+      "protect": [
+        "argue",
+        "conclude",
+        "cite"
+      ],
+      "disabled": {
+        "telling": "评价是评论的功能",
+        "closure": "评测要给结论"
+      },
+      "focus": [
+        "unique_reference",
+        "static_setup",
+        "other_reaction"
+      ],
+      "length_band": [
+        500,
+        1600
+      ],
+      "strategy": "写实际用过的位置、次数、出问题的那一次；没有长期实测就明说，不编造使用经历和数据。"
+    },
+    "correspondence": {
+      "protect": [
+        "personal_voice",
+        "salutation",
+        "complete_ending"
+      ],
+      "disabled": {
+        "telling": "书信的说明与请求是功能",
+        "closure": "书信有落款与收束"
+      },
+      "focus": [
+        "unique_reference",
+        "other_reaction"
+      ],
+      "length_band": [
+        200,
+        1000
+      ],
+      "strategy": "写具体的一件事和对方说过的话，不用模板问候堆叠；称谓与落款保留。"
+    },
+    "custom": {
+      "protect": [],
+      "disabled": {},
+      "focus": [
+        "unique_reference",
+        "static_setup"
+      ],
+      "length_band": [
+        400,
+        2000
+      ],
+      "strategy": "先向用户确认该体例必须保留哪些部分，再生成规则卡；未确认前不套用任何文体的固定规则。"
+    }
+  },
+  "material_modifiers": {
+    "firsthand": {
+      "unique_reference": 1.5,
+      "other_reaction": 1.5,
+      "time_anchor": 1.2,
+      "telling": 1.0,
+      "static_setup": 1.0,
+      "note": "有第一手经历：提升唯一指称与他者反应，仍按文体决定是否收紧讲述。"
+    },
+    "product_facts": {
+      "unique_reference": 1.2,
+      "static_setup": 1.2,
+      "telling": 0.4,
+      "other_reaction": 0.2,
+      "time_anchor": 0.5,
+      "note": "只有产品/事件事实：允许判断与条件，不强求他者在场，不伪造亲历。"
+    },
+    "none": {
+      "note": "既无亲历也无具体事实：所有检测维度权重归零，只交付知识整理，并明确说明过检无依据。"
+    }
+  },
+  "forbidden_edits": [
+    "删条件、限定语、否定或不确定程度",
+    "删数字、单位、专名、引用或指标口径",
+    "拆散教程步骤、编号或成功条件",
+    "编造经历、对话、使用时长、采访或实测数据",
+    "把假设写成实测，把虚构写成纪实",
+    "人为制造凌乱句、残缺结尾、错别字或隐藏字符",
+    "按检测分数删掉必要事实或反例",
+    "把 conf 解释成作者身份概率或稳定过检能力"
+  ],
+  "observation_protocol": [
+    "全文送检，固定引擎与版本，保留原始 risk / conf / human",
+    "同一稿的多个版本只算一个独立样本，不能累加成功率",
+    "局部修改或换模型版本后必须重新观测",
+    "分段结果只用于定位，不把各段分数相加当全文结果",
+    "分开报告文本质量结论与检测观测，不承诺任何一篇稳定过检"
+  ],
+  "learning": {
+    "min_independent_docs": 3,
+    "conflict_gap": 0.4,
+    "low_risk_threshold": 0.5,
+    "conflict_rule": "低风险样本的维度区间内出现任一高风险样本即标记 unstable，该维度不拟合、不据此收紧",
+    "same_doc_rule": "同一 doc 的多个版本只保留最后一次观测，避免多版被算成多个独立样本",
+    "decay_days": 180,
+    "learned": {
+      "narrative": {}
+    },
+    "conflicts": {
+      "narrative": {
+        "telling": {
+          "conflicting_high_samples": 1,
+          "low_risk_docs": 3
+        },
+        "static_setup": {
+          "conflicting_high_samples": 1,
+          "low_risk_docs": 3
+        },
+        "unique_reference": {
+          "conflicting_high_samples": 1,
+          "low_risk_docs": 3
+        },
+        "other_reaction": {
+          "conflicting_high_samples": 1,
+          "low_risk_docs": 3
+        },
+        "time_anchor": {
+          "conflicting_high_samples": 1,
+          "low_risk_docs": 3
+        },
+        "abstract_ratio": {
+          "conflicting_high_samples": 2,
+          "low_risk_docs": 3
+        },
+        "sentence_len": {
+          "conflicting_high_samples": 2,
+          "low_risk_docs": 3
+        },
+        "length": {
+          "conflicting_high_samples": 1,
+          "low_risk_docs": 3
+        },
+        "closure": {
+          "conflicting_high_samples": 2,
+          "low_risk_docs": 3
+        }
+      }
+    },
+    "last_learn": {
+      "independent_docs": 13,
+      "ts": "2026-11-17T16:45:58.296377+08:00",
+      "note": "与高风险样本重叠的维度标为冲突，不拟合、自动降权"
+    }
+  }
+}

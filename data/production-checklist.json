@@ -1,0 +1,1019 @@
+{
+  "version": "1.0.0",
+  "note": "生产线失效模式库。auto=true 的项由 audit.py 自动检查，其余需人工逐条确认。block=hard 表示不通过则禁止交付。",
+  "items": [
+    {
+      "id": "A01",
+      "layer": "材料",
+      "check": "材料来源已明确（亲历/文档/公开数据/无）",
+      "auto": false,
+      "block": "hard",
+      "fix": "在交付说明里写清来源类型"
+    },
+    {
+      "id": "A02",
+      "layer": "材料",
+      "check": "关键事实有出处，不是想当然",
+      "auto": false,
+      "block": "hard",
+      "fix": "每条主张标来源；标不出就降级为推测"
+    },
+    {
+      "id": "A03",
+      "layer": "材料",
+      "check": "数字、单位、时间可核对",
+      "auto": false,
+      "block": "hard",
+      "fix": "逐个回原文核对"
+    },
+    {
+      "id": "A04",
+      "layer": "材料",
+      "check": "人名、机构、产品名准确",
+      "auto": false,
+      "block": "hard",
+      "fix": "查证拼写；不确定就写泛称"
+    },
+    {
+      "id": "A05",
+      "layer": "材料",
+      "check": "时间线自洽，无前后矛盾",
+      "auto": false,
+      "block": "hard",
+      "fix": "列时间轴逐条对"
+    },
+    {
+      "id": "A06",
+      "layer": "材料",
+      "check": "因果关系有依据，不是硬凑",
+      "auto": false,
+      "block": "hard",
+      "fix": "把因果改成先后顺序"
+    },
+    {
+      "id": "A07",
+      "layer": "材料",
+      "check": "引语是原话，不是转述冒充",
+      "auto": false,
+      "block": "hard",
+      "fix": "改成转述并说明，或删引号"
+    },
+    {
+      "id": "A08",
+      "layer": "材料",
+      "check": "没有编造经历",
+      "auto": false,
+      "block": "hard",
+      "fix": "删掉编造段，或标明虚构"
+    },
+    {
+      "id": "A09",
+      "layer": "材料",
+      "check": "没有虚构指标、排名、奖项、客户反馈",
+      "auto": false,
+      "block": "hard",
+      "fix": "删除；换成可核实的事实"
+    },
+    {
+      "id": "A10",
+      "layer": "材料",
+      "check": "推测已标注，未冒充事实",
+      "auto": false,
+      "block": "soft",
+      "fix": "加「我猜」「可能」并说明依据"
+    },
+    {
+      "id": "A11",
+      "layer": "材料",
+      "check": "材料缺口已写明",
+      "auto": false,
+      "block": "soft",
+      "fix": "结尾写清没查到的部分"
+    },
+    {
+      "id": "A12",
+      "layer": "材料",
+      "check": "新增细节已列入待核实清单",
+      "auto": false,
+      "block": "hard",
+      "fix": "逐项列出新增内容"
+    },
+    {
+      "id": "A13",
+      "layer": "材料",
+      "check": "非虚构：引语与人物均在材料台账内",
+      "auto": true,
+      "probe": "material",
+      "block": "hard",
+      "fix": "跑 scripts/material.py init 建台账，删掉台账里没有的人和话"
+    },
+    {
+      "id": "B01",
+      "layer": "任务",
+      "check": "读者是谁已明确",
+      "auto": false,
+      "block": "hard",
+      "fix": "写一句读者画像"
+    },
+    {
+      "id": "B02",
+      "layer": "任务",
+      "check": "读者要完成什么已明确",
+      "auto": false,
+      "block": "hard",
+      "fix": "写一句读者任务"
+    },
+    {
+      "id": "B03",
+      "layer": "任务",
+      "check": "发布场景已明确（公众号/报告/邮件/平台）",
+      "auto": false,
+      "block": "hard",
+      "fix": "确定渠道与格式"
+    },
+    {
+      "id": "B04",
+      "layer": "任务",
+      "check": "文体与场景匹配",
+      "auto": false,
+      "block": "hard",
+      "fix": "跑 strategy.py 核对"
+    },
+    {
+      "id": "B05",
+      "layer": "任务",
+      "check": "长度符合场景（短文不硬撑，长文不注水）",
+      "auto": false,
+      "block": "soft",
+      "fix": "按场景定字数"
+    },
+    {
+      "id": "B06",
+      "layer": "任务",
+      "check": "标题/小标题符合体裁要求",
+      "auto": true,
+      "probe": "heading_fit",
+      "block": "soft",
+      "fix": "叙事删小标题，报告保留"
+    },
+    {
+      "id": "B07",
+      "layer": "任务",
+      "check": "需要行动指令时已给出",
+      "auto": false,
+      "block": "soft",
+      "fix": "补一句可执行指令"
+    },
+    {
+      "id": "B08",
+      "layer": "任务",
+      "check": "需要披露 AI 辅助时已披露",
+      "auto": false,
+      "block": "hard",
+      "fix": "按机构/平台要求披露"
+    },
+    {
+      "id": "B09",
+      "layer": "任务",
+      "check": "无合规与敏感风险",
+      "auto": false,
+      "block": "hard",
+      "fix": "删改风险内容"
+    },
+    {
+      "id": "B10",
+      "layer": "任务",
+      "check": "事实保真要求已确认（学术/法律/医疗）",
+      "auto": false,
+      "block": "hard",
+      "fix": "进入严格保真模式"
+    },
+    {
+      "id": "C01",
+      "layer": "结构",
+      "check": "开头进入具体问题，不是背景铺陈",
+      "auto": false,
+      "block": "soft",
+      "fix": "删背景，直接进事"
+    },
+    {
+      "id": "C02",
+      "layer": "结构",
+      "check": "有明确的中心判断",
+      "auto": false,
+      "block": "soft",
+      "fix": "一句话写出中心"
+    },
+    {
+      "id": "C03",
+      "layer": "结构",
+      "check": "每段各有一个作用",
+      "auto": false,
+      "block": "soft",
+      "fix": "合并或删掉无作用段"
+    },
+    {
+      "id": "C04",
+      "layer": "结构",
+      "check": "无重复段",
+      "auto": true,
+      "probe": "dup_para",
+      "block": "hard",
+      "fix": "删后一段"
+    },
+    {
+      "id": "C05",
+      "layer": "结构",
+      "check": "无可删的空转段",
+      "auto": true,
+      "probe": "filler",
+      "block": "soft",
+      "fix": "删套话"
+    },
+    {
+      "id": "C06",
+      "layer": "结构",
+      "check": "结尾停在事实或动作上",
+      "auto": true,
+      "probe": "closure",
+      "block": "soft",
+      "fix": "删评价，停在最后出现的物件"
+    },
+    {
+      "id": "C07",
+      "layer": "结构",
+      "check": "无总结升华",
+      "auto": true,
+      "probe": "closure",
+      "block": "soft",
+      "fix": "删总结"
+    },
+    {
+      "id": "C08",
+      "layer": "结构",
+      "check": "小标题与文体一致",
+      "auto": true,
+      "probe": "heading_fit",
+      "block": "soft",
+      "fix": "叙事与书信删编号"
+    },
+    {
+      "id": "C09",
+      "layer": "结构",
+      "check": "信息顺序符合读者认知",
+      "auto": false,
+      "block": "soft",
+      "fix": "先结论后理由，或先场景后判断"
+    },
+    {
+      "id": "C10",
+      "layer": "结构",
+      "check": "前后无矛盾",
+      "auto": false,
+      "block": "hard",
+      "fix": "逐条对事实表"
+    },
+    {
+      "id": "C11",
+      "layer": "结构",
+      "check": "无未解释的跳跃",
+      "auto": false,
+      "block": "soft",
+      "fix": "补一句过渡事实"
+    },
+    {
+      "id": "C12",
+      "layer": "结构",
+      "check": "无「首先其次最后」式罗列",
+      "auto": true,
+      "probe": "triad",
+      "block": "soft",
+      "fix": "改成自然顺序"
+    },
+    {
+      "id": "D01",
+      "layer": "语言",
+      "check": "书面腔密度可接受",
+      "auto": true,
+      "probe": "boilerplate",
+      "block": "soft",
+      "fix": "换成谁做了什么"
+    },
+    {
+      "id": "D02",
+      "layer": "语言",
+      "check": "口语与文体匹配",
+      "auto": false,
+      "block": "soft",
+      "fix": "报告去口语，叙事可保留"
+    },
+    {
+      "id": "D03",
+      "layer": "语言",
+      "check": "平均句长 8-32 汉字",
+      "auto": true,
+      "probe": "avg_sent",
+      "block": "soft",
+      "fix": "拆长句或合并碎句"
+    },
+    {
+      "id": "D04",
+      "layer": "语言",
+      "check": "最长句不超过 75 汉字",
+      "auto": true,
+      "probe": "long_sent",
+      "block": "hard",
+      "fix": "在第二个逗号处拆"
+    },
+    {
+      "id": "D05",
+      "layer": "语言",
+      "check": "短句占比 12%-55%",
+      "auto": true,
+      "probe": "short_ratio",
+      "block": "soft",
+      "fix": "补短句或合并"
+    },
+    {
+      "id": "D06",
+      "layer": "语言",
+      "check": "句长有变化，不是匀速",
+      "auto": true,
+      "probe": "sent_cv",
+      "block": "soft",
+      "fix": "长短交替"
+    },
+    {
+      "id": "D07",
+      "layer": "语言",
+      "check": "段落长度有落差但不过分",
+      "auto": true,
+      "probe": "para_span",
+      "block": "soft",
+      "fix": "拆超长段"
+    },
+    {
+      "id": "D08",
+      "layer": "语言",
+      "check": "无成语堆砌",
+      "auto": false,
+      "block": "soft",
+      "fix": "换成普通动词"
+    },
+    {
+      "id": "D09",
+      "layer": "语言",
+      "check": "无多余比喻与象征",
+      "auto": true,
+      "probe": "static",
+      "block": "soft",
+      "fix": "删比喻，留事实"
+    },
+    {
+      "id": "D10",
+      "layer": "语言",
+      "check": "无静态环境描写（叙事）",
+      "auto": true,
+      "probe": "static",
+      "block": "soft",
+      "fix": "换成动作"
+    },
+    {
+      "id": "D11",
+      "layer": "语言",
+      "check": "程度副词克制",
+      "auto": true,
+      "probe": "degree",
+      "block": "soft",
+      "fix": "删「非常/显著」"
+    },
+    {
+      "id": "D12",
+      "layer": "语言",
+      "check": "无被动句堆叠（非学术）",
+      "auto": false,
+      "block": "soft",
+      "fix": "改主动"
+    },
+    {
+      "id": "D13",
+      "layer": "语言",
+      "check": "无名词化堆叠",
+      "auto": true,
+      "probe": "nominal",
+      "block": "soft",
+      "fix": "还原成动词"
+    },
+    {
+      "id": "D14",
+      "layer": "语言",
+      "check": "破折号未滥用",
+      "auto": true,
+      "probe": "dash",
+      "block": "soft",
+      "fix": "一段最多一个"
+    },
+    {
+      "id": "D15",
+      "layer": "语言",
+      "check": "语体与文体一致",
+      "auto": false,
+      "block": "hard",
+      "fix": "按体裁限制表调整"
+    },
+    {
+      "id": "E01",
+      "layer": "模式",
+      "check": "无「不是X而是Y」",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "直接说后一半"
+    },
+    {
+      "id": "E02",
+      "layer": "模式",
+      "check": "无格言式收尾",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "停在事实上"
+    },
+    {
+      "id": "E03",
+      "layer": "模式",
+      "check": "无「本质上/核心在于」",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "换具体主张"
+    },
+    {
+      "id": "E04",
+      "layer": "模式",
+      "check": "无铺垫开场",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "直接进事实"
+    },
+    {
+      "id": "E05",
+      "layer": "模式",
+      "check": "无「有人可能会说」",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "删"
+    },
+    {
+      "id": "E06",
+      "layer": "模式",
+      "check": "无强制三段式",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "合并例子"
+    },
+    {
+      "id": "E07",
+      "layer": "模式",
+      "check": "破折号未当连接词",
+      "auto": true,
+      "probe": "dash",
+      "block": "soft",
+      "fix": "用句号"
+    },
+    {
+      "id": "E08",
+      "layer": "模式",
+      "check": "无限定语叠加（学术豁免）",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "只留一个限定"
+    },
+    {
+      "id": "E09",
+      "layer": "模式",
+      "check": "无 AI 高频词",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "换成谁做了什么"
+    },
+    {
+      "id": "E10",
+      "layer": "模式",
+      "check": "无夸大意义",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "删意义"
+    },
+    {
+      "id": "E11",
+      "layer": "模式",
+      "check": "无空转评价动词",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "删或换动作"
+    },
+    {
+      "id": "E12",
+      "layer": "模式",
+      "check": "无推销腔",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "直接说是什么"
+    },
+    {
+      "id": "E13",
+      "layer": "模式",
+      "check": "无无来源权威",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "点名来源或删"
+    },
+    {
+      "id": "E14",
+      "layer": "模式",
+      "check": "无回避系动词",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "改回是/有"
+    },
+    {
+      "id": "E15",
+      "layer": "模式",
+      "check": "无客服残留",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "删外壳"
+    },
+    {
+      "id": "E16",
+      "layer": "模式",
+      "check": "无知识免责套话",
+      "auto": true,
+      "probe": "checklist",
+      "block": "soft",
+      "fix": "说清来源"
+    },
+    {
+      "id": "E17",
+      "layer": "模式",
+      "check": "装饰性标题已按体裁处理",
+      "auto": true,
+      "probe": "heading_fit",
+      "block": "soft",
+      "fix": "叙事删编号"
+    },
+    {
+      "id": "F01",
+      "layer": "质量",
+      "check": "空转套话 ≤1 处",
+      "auto": true,
+      "probe": "filler",
+      "block": "soft",
+      "fix": "删"
+    },
+    {
+      "id": "F02",
+      "layer": "质量",
+      "check": "无连续 3 句抽象判断",
+      "auto": true,
+      "probe": "abstract",
+      "block": "hard",
+      "fix": "补具体锚"
+    },
+    {
+      "id": "F03",
+      "layer": "质量",
+      "check": "无相邻段复读",
+      "auto": true,
+      "probe": "dup_para",
+      "block": "hard",
+      "fix": "删后一段"
+    },
+    {
+      "id": "F04",
+      "layer": "质量",
+      "check": "句长未失控",
+      "auto": true,
+      "probe": "long_sent",
+      "block": "hard",
+      "fix": "拆句"
+    },
+    {
+      "id": "F05",
+      "layer": "质量",
+      "check": "具体锚密度 ≥1.4/百字",
+      "auto": true,
+      "probe": "concrete",
+      "block": "soft",
+      "fix": "补数字、专名、动作"
+    },
+    {
+      "id": "F06",
+      "layer": "质量",
+      "check": "每段有信息增量",
+      "auto": false,
+      "block": "soft",
+      "fix": "删无增量段"
+    },
+    {
+      "id": "F07",
+      "layer": "质量",
+      "check": "主张与事实一致",
+      "auto": false,
+      "block": "hard",
+      "fix": "逐条对来源"
+    },
+    {
+      "id": "F08",
+      "layer": "质量",
+      "check": "术语前后一致",
+      "auto": false,
+      "block": "hard",
+      "fix": "统一术语表"
+    },
+    {
+      "id": "F09",
+      "layer": "质量",
+      "check": "标点规范",
+      "auto": false,
+      "block": "soft",
+      "fix": "统一引号与省略号"
+    },
+    {
+      "id": "F10",
+      "layer": "质量",
+      "check": "无错别字",
+      "auto": false,
+      "block": "hard",
+      "fix": "通读校对"
+    },
+    {
+      "id": "G01",
+      "layer": "证据",
+      "check": "已送检并保留结果文件",
+      "auto": true,
+      "probe": "proof",
+      "block": "hard",
+      "fix": "送检一次"
+    },
+    {
+      "id": "G02",
+      "layer": "证据",
+      "check": "送检版本与交付版本逐字一致",
+      "auto": true,
+      "probe": "proof",
+      "block": "hard",
+      "fix": "重新送检当前版本"
+    },
+    {
+      "id": "G03",
+      "layer": "证据",
+      "check": "sha256 与调用记录一致",
+      "auto": true,
+      "probe": "proof",
+      "block": "hard",
+      "fix": "核对哈希"
+    },
+    {
+      "id": "G04",
+      "layer": "证据",
+      "check": "字符数与调用记录一致",
+      "auto": true,
+      "probe": "proof",
+      "block": "hard",
+      "fix": "核对字数"
+    },
+    {
+      "id": "G05",
+      "layer": "证据",
+      "check": "risk 不超过阈值",
+      "auto": true,
+      "probe": "proof",
+      "block": "hard",
+      "fix": "继续改或换结构"
+    },
+    {
+      "id": "G06",
+      "layer": "证据",
+      "check": "conf 已记录",
+      "auto": true,
+      "probe": "proof",
+      "block": "soft",
+      "fix": "补记录"
+    },
+    {
+      "id": "G07",
+      "layer": "证据",
+      "check": "引擎与版本已记录",
+      "auto": true,
+      "probe": "proof",
+      "block": "soft",
+      "fix": "补记录"
+    },
+    {
+      "id": "G08",
+      "layer": "证据",
+      "check": "检测时间已记录",
+      "auto": true,
+      "probe": "proof",
+      "block": "soft",
+      "fix": "补记录"
+    },
+    {
+      "id": "G09",
+      "layer": "证据",
+      "check": "没有对同一版重复送检浪费配额",
+      "auto": false,
+      "block": "soft",
+      "fix": "合并为一版再测"
+    },
+    {
+      "id": "G10",
+      "layer": "证据",
+      "check": "没有用旧结果代表新稿",
+      "auto": true,
+      "probe": "proof",
+      "block": "hard",
+      "fix": "重测"
+    },
+    {
+      "id": "G11",
+      "layer": "证据",
+      "check": "没有把 conf 当作者概率",
+      "auto": false,
+      "block": "soft",
+      "fix": "只报 risk 与 conf 原值"
+    },
+    {
+      "id": "G12",
+      "layer": "证据",
+      "check": "失败版本已记录，未删除",
+      "auto": false,
+      "block": "soft",
+      "fix": "保留在 run 目录"
+    },
+    {
+      "id": "H01",
+      "layer": "交付",
+      "check": "AI 辅助披露符合要求",
+      "auto": false,
+      "block": "hard",
+      "fix": "补披露"
+    },
+    {
+      "id": "H02",
+      "layer": "交付",
+      "check": "原始材料已保留",
+      "auto": false,
+      "block": "soft",
+      "fix": "单独留档"
+    },
+    {
+      "id": "H03",
+      "layer": "交付",
+      "check": "修改说明可追溯（原句/改句/理由）",
+      "auto": false,
+      "block": "soft",
+      "fix": "补说明"
+    },
+    {
+      "id": "H04",
+      "layer": "交付",
+      "check": "待核实项已标注",
+      "auto": false,
+      "block": "hard",
+      "fix": "列清单"
+    },
+    {
+      "id": "H05",
+      "layer": "交付",
+      "check": "版本历史完整",
+      "auto": true,
+      "probe": "runs",
+      "block": "soft",
+      "fix": "保留 run 目录"
+    },
+    {
+      "id": "H06",
+      "layer": "交付",
+      "check": "有可回滚的定稿",
+      "auto": true,
+      "probe": "runs",
+      "block": "soft",
+      "fix": "确认 champion"
+    },
+    {
+      "id": "H07",
+      "layer": "交付",
+      "check": "检测局限已说明",
+      "auto": false,
+      "block": "soft",
+      "fix": "注明引擎与时间"
+    },
+    {
+      "id": "H08",
+      "layer": "交付",
+      "check": "无绝对承诺（必过/永久有效）",
+      "auto": true,
+      "probe": "absolute",
+      "block": "hard",
+      "fix": "改成概率表述"
+    },
+    {
+      "id": "H09",
+      "layer": "交付",
+      "check": "隐私信息已处理",
+      "auto": false,
+      "block": "hard",
+      "fix": "脱敏"
+    },
+    {
+      "id": "H10",
+      "layer": "交付",
+      "check": "符合平台规则",
+      "auto": false,
+      "block": "hard",
+      "fix": "按平台要求调整"
+    },
+    {
+      "id": "I01",
+      "layer": "运行",
+      "check": "Python ≥3.9",
+      "auto": true,
+      "probe": "python",
+      "block": "hard",
+      "fix": "升级解释器"
+    },
+    {
+      "id": "I02",
+      "layer": "运行",
+      "check": "零第三方依赖",
+      "auto": true,
+      "probe": "deps",
+      "block": "soft",
+      "fix": "移除依赖"
+    },
+    {
+      "id": "I03",
+      "layer": "运行",
+      "check": "路径可移植，无绝对路径",
+      "auto": false,
+      "block": "soft",
+      "fix": "用相对路径"
+    },
+    {
+      "id": "I04",
+      "layer": "运行",
+      "check": "UTF-8 读写",
+      "auto": false,
+      "block": "hard",
+      "fix": "显式 encoding"
+    },
+    {
+      "id": "I05",
+      "layer": "运行",
+      "check": "API 配额已记录",
+      "auto": false,
+      "block": "soft",
+      "fix": "记调用次数"
+    },
+    {
+      "id": "I06",
+      "layer": "运行",
+      "check": "单次运行调用数受控",
+      "auto": false,
+      "block": "soft",
+      "fix": "先本地自检再送检"
+    },
+    {
+      "id": "I07",
+      "layer": "运行",
+      "check": "失败重试有上限",
+      "auto": false,
+      "block": "soft",
+      "fix": "最多重试一次"
+    },
+    {
+      "id": "I08",
+      "layer": "运行",
+      "check": "运行日志留存",
+      "auto": true,
+      "probe": "runs",
+      "block": "soft",
+      "fix": "保留 state.json"
+    },
+    {
+      "id": "J01",
+      "layer": "恢复",
+      "check": "不过检有明确处置顺序",
+      "auto": false,
+      "block": "hard",
+      "fix": "删解释→加支线→换骨架→回译→换材料"
+    },
+    {
+      "id": "J02",
+      "layer": "恢复",
+      "check": "掉分时回滚到最佳版本",
+      "auto": true,
+      "probe": "runs",
+      "block": "soft",
+      "fix": "回 champion"
+    },
+    {
+      "id": "J03",
+      "layer": "恢复",
+      "check": "换结构而不是磨同一段",
+      "auto": false,
+      "block": "soft",
+      "fix": "改开场、叙述者、时间起点"
+    },
+    {
+      "id": "J04",
+      "layer": "恢复",
+      "check": "必要时换材料",
+      "auto": false,
+      "block": "soft",
+      "fix": "重新选材"
+    },
+    {
+      "id": "J05",
+      "layer": "恢复",
+      "check": "无意义迭代能停止",
+      "auto": false,
+      "block": "soft",
+      "fix": "三轮无改进就停"
+    },
+    {
+      "id": "J06",
+      "layer": "恢复",
+      "check": "失败原因已记录",
+      "auto": false,
+      "block": "soft",
+      "fix": "写进 run 目录"
+    },
+    {
+      "id": "J07",
+      "layer": "恢复",
+      "check": "规则库已更新",
+      "auto": false,
+      "block": "soft",
+      "fix": "kb.py record"
+    },
+    {
+      "id": "J08",
+      "layer": "恢复",
+      "check": "没有伪造检测结果",
+      "auto": false,
+      "block": "hard",
+      "fix": "只用真实返回"
+    },
+    {
+      "id": "D16",
+      "layer": "语言",
+      "check": "无第三方转述腔（本文/所谓/可以看到）",
+      "auto": true,
+      "probe": "stance_identity",
+      "block": "soft",
+      "fix": "删掉转述标记，直接陈述；人称由文体自定，不强制用我"
+    },
+    {
+      "id": "D17",
+      "layer": "语言",
+      "check": "无 AI 行业腔高频词",
+      "auto": true,
+      "probe": "stance_words",
+      "block": "hard",
+      "fix": "赋能/闭环/底层逻辑/颗粒度这类词，人写东西时不会想到"
+    },
+    {
+      "id": "C14",
+      "layer": "结构",
+      "check": "有具体信息链（失败、数字、纠错过程，内容层观察，非硬项）",
+      "auto": true,
+      "probe": "cost",
+      "block": "observe",
+      "fix": "这是内容质量，不是过检条件；没有就换题或补细节，不要为凑数编造"
+    },
+    {
+      "id": "C15",
+      "layer": "结构",
+      "check": "评测的缺点与适合人群（内容层观察，非硬项）",
+      "auto": true,
+      "probe": "review_shape",
+      "block": "observe",
+      "fix": "写不写由作者定；硬凑会让所有评测长成一个模子"
+    }
+  ]
+}

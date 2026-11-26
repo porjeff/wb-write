@@ -1,0 +1,6 @@
+{
+  "zhuque": {
+    "api_key": "<你的朱雀 API Key，形如 sk-...>",
+    "_note": "复制本文件为 config.json 后填入密钥；或直接运行 python scripts/zhuque.py --setup；或设置环境变量 ZHUQUE_API_KEY。切勿提交 config.json。"
+  }
+}

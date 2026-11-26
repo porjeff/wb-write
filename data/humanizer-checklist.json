@@ -1,0 +1,477 @@
+{
+  "version": "2.1.0",
+  "sources": [
+    "blader/humanizer v4.0.0 · 26 patterns (Wikipedia Signs of AI Writing)",
+    "hardikpandya/stop-slop · 5 dimensions",
+    "baron2050/humanizer-zh-next · 体裁矩阵（不同体裁不套同一套人味标准）",
+    "去 AI 味实证手册 · 分场景尺度表（同一规则在不同场景答案相反）",
+    "GitHub harshaneel/humanize · 九杠杆与语料边界（项目自测，不作阈值）",
+    "GitHub MohamedAbdallah-14/unslop · 保护区域与过程痕迹清理",
+    "GitHub yanstd888/humanizer-lint · 弱信号按簇、统计读数非目标",
+    "Hacker News/论坛 2026-11-25 · AI 写作结构指纹与误报反例"
+  ],
+  "note": "中文可检测版。规则按体裁启停：同一项在叙事里是硬伤，在学术里可能是必需。检测只作提示，最终以人工判断为准。",
+  "genre_profiles": {
+    "narrative": {
+      "intensity": "strong",
+      "allow": [
+        "口语",
+        "叙述者态度",
+        "情绪",
+        "对话白描",
+        "失败的动作"
+      ],
+      "forbid": [
+        "静态环境描写",
+        "主题总结",
+        "动机解释",
+        "象征物"
+      ],
+      "note": "只有个人叙事可以补充低风险细节；新增内容要逐项可核对。"
+    },
+    "fiction": {
+      "intensity": "strong",
+      "allow": [
+        "口语",
+        "叙述者态度",
+        "动作",
+        "对话"
+      ],
+      "forbid": [
+        "设定说明",
+        "寓意点破",
+        "静态环境描写"
+      ],
+      "note": "虚构可以写，但要标明虚构；不要用虚构冒充实测。"
+    },
+    "opinion": {
+      "intensity": "strong",
+      "allow": [
+        "第一人称",
+        "偏见",
+        "反例",
+        "具体场景"
+      ],
+      "forbid": [
+        "排比",
+        "三段式论证",
+        "双刃剑式收尾",
+        "无来源的权威"
+      ],
+      "note": "观点要有立场和条件，不做理中客。"
+    },
+    "explainer": {
+      "intensity": "medium",
+      "allow": [
+        "专名",
+        "原文引用",
+        "参数口径",
+        "边界声明"
+      ],
+      "forbid": [
+        "分点小标题",
+        "通用断言",
+        "总结升华",
+        "无来源数据"
+      ],
+      "note": "说明文优先说清对象、动作、结果；不得新增事实或效果承诺。"
+    },
+    "tutorial": {
+      "intensity": "light",
+      "allow": [
+        "步骤编号",
+        "命令",
+        "报错原文",
+        "前提条件"
+      ],
+      "forbid": [
+        "合并步骤",
+        "省掉前提",
+        "成功学总结"
+      ],
+      "note": "术语、命令、路径、参数零漂移。"
+    },
+    "review": {
+      "intensity": "medium",
+      "allow": [
+        "参数口径",
+        "验证动作",
+        "对比条件"
+      ],
+      "forbid": [
+        "编造长期使用",
+        "总分式评分",
+        "无实物推荐"
+      ],
+      "note": "没有实物或数据就不写评测。"
+    },
+    "marketing": {
+      "intensity": "medium",
+      "allow": [
+        "卖点",
+        "原句对照",
+        "限制条件",
+        "行动指令"
+      ],
+      "forbid": [
+        "虚构指标",
+        "排名奖项",
+        "客户反馈编造",
+        "功能罗列"
+      ],
+      "note": "可以保留宣传语气，但不虚构任何可核查的事实。"
+    },
+    "news": {
+      "intensity": "light",
+      "allow": [
+        "时间",
+        "地点",
+        "可直接引用的原话"
+      ],
+      "forbid": [
+        "评论",
+        "推测动机",
+        "总结意义",
+        "叙述者情绪"
+      ],
+      "note": "新闻不站队，不加态度。"
+    },
+    "report": {
+      "intensity": "light",
+      "allow": [
+        "口径",
+        "样本量",
+        "完整结论",
+        "限制条件"
+      ],
+      "forbid": [
+        "口语化",
+        "情绪",
+        "为流畅删结论",
+        "含糊归因"
+      ],
+      "note": "总分总和「首先其次」是结构要求，不算 AI 味。"
+    },
+    "academic": {
+      "intensity": "light",
+      "allow": [
+        "引用",
+        "hedging",
+        "定义",
+        "公式",
+        "限定词"
+      ],
+      "forbid": [
+        "把 suggest 改成 prove",
+        "删限定词",
+        "口语化",
+        "新增来源"
+      ],
+      "note": "证据绑定的 hedging 必须保留；被动语态和 we 也是规范。"
+    },
+    "speech": {
+      "intensity": "strong",
+      "allow": [
+        "故事",
+        "称呼",
+        "请求",
+        "一句原话"
+      ],
+      "forbid": [
+        "排比",
+        "口号",
+        "总结升华"
+      ],
+      "note": "一个故事加一个请求，不要煽情。"
+    },
+    "letter": {
+      "intensity": "strong",
+      "allow": [
+        "共同经历",
+        "称呼",
+        "具体请求"
+      ],
+      "forbid": [
+        "客套套话",
+        "抒情段落"
+      ],
+      "note": "一件事加一句话。"
+    }
+  },
+  "items": [
+    {
+      "id": "not_x_but_y",
+      "label": "不是X而是Y",
+      "strength": "hard",
+      "pattern": "不是[^，。；]{0,18}而是|并非[^，。；]{0,18}而是|不仅是[^，。；]{0,18}(而且|还是)|不只是[^，。；]{0,18}还是",
+      "fix": "直接说后一半；前一半只在纠正读者真实误解时保留",
+      "off": [
+        "academic"
+      ]
+    },
+    {
+      "id": "one_line_closer",
+      "label": "格言式收尾",
+      "strength": "hard",
+      "pattern": "这才是|仅此而已|如此而已|说到底|归根结底|不得不说|话又说回来",
+      "fix": "删掉；停在最后的事实上"
+    },
+    {
+      "id": "deep_saying",
+      "label": "格言腔",
+      "strength": "hard",
+      "pattern": "真正的[^，。]{0,8}是|本质上|核心在于|关键在于|价值在于|意义在于|从某种意义上",
+      "fix": "换成具体主张"
+    },
+    {
+      "id": "staged_runup",
+      "label": "铺垫开场",
+      "strength": "hard",
+      "pattern": "让我们|接下来我们|下面我们|不妨|一起来看|首先我们|值得一提的是|值得注意的?是|需要指出的是",
+      "fix": "删掉铺垫，直接进事实"
+    },
+    {
+      "id": "arguing_with_no_one",
+      "label": "对着空气反驳",
+      "strength": "hard",
+      "pattern": "有人可能会说|你可能会觉得|也许有人|当然，这不代表|这并不是说|我并不是说",
+      "fix": "删掉；有主张就直接说"
+    },
+    {
+      "id": "forced_triad",
+      "label": "强制三段式",
+      "strength": "weak",
+      "pattern": "第一[，、].{0,30}第二[，、]|首先.{0,40}其次.{0,40}最后",
+      "fix": "逐项检查是否各有新信息，否则合并",
+      "off": [
+        "report",
+        "academic",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "dash",
+      "label": "破折号滥用",
+      "strength": "weak",
+      "pattern": "——",
+      "fix": "中文破折号本身合法；一段里出现两次以上才考虑改",
+      "only": [
+        "narrative",
+        "fiction",
+        "opinion",
+        "marketing",
+        "speech",
+        "letter"
+      ]
+    },
+    {
+      "id": "stacked_qualifiers",
+      "label": "限定语叠加",
+      "strength": "weak",
+      "pattern": "在一定程度上|在某种程度上|可以说|或许|基本上|大体上|相对而言",
+      "fix": "只留一个；学术与报告的 hedging 不在此列",
+      "off": [
+        "academic",
+        "report"
+      ]
+    },
+    {
+      "id": "ai_words",
+      "label": "AI 高频词",
+      "strength": "hard",
+      "pattern": "赋能|闭环|抓手|维度|层面|机制|体系|(?:发展|成长|实现|技术|最优|转型|升级|商业)路径|路径(?:选择|规划|设计|依赖)|助力|生态|矩阵|沉淀|复用|拉通|对齐",
+      "fix": "换成谁做了什么",
+      "skip_in_quotes": true
+    },
+    {
+      "id": "inflated",
+      "label": "夸大意义",
+      "strength": "hard",
+      "pattern": "具有重要意义|标志着|见证了|奠定了基础|留下了浓墨|史上|里程碑",
+      "fix": "删掉意义，保留事实"
+    },
+    {
+      "id": "shallow_ing",
+      "label": "空转评价动词",
+      "strength": "hard",
+      "pattern": "体现了|彰显了|反映了|折射出|凸显了|诠释了|勾勒出",
+      "fix": "删掉，或换成具体动作"
+    },
+    {
+      "id": "sales",
+      "label": "推销腔",
+      "strength": "hard",
+      "pattern": "极致|匠心|臻选|打造|引领|焕新|重磅|倾力|一站式|全方位",
+      "fix": "直接说是什么"
+    },
+    {
+      "id": "borrowed_authority",
+      "label": "借来的权威",
+      "strength": "weak",
+      "pattern": "专家表示|业内人士|研究表明|数据显示|有分析指出",
+      "fix": "点名来源；点不出就删"
+    },
+    {
+      "id": "avoid_is",
+      "label": "回避系动词",
+      "strength": "weak",
+      "pattern": "作为[^，。]{0,10}而存在|扮演着[^，。]{0,10}角色|发挥着[^，。]{0,10}作用",
+      "fix": "改回「是/有/做」"
+    },
+    {
+      "id": "chatbot_residue",
+      "label": "客服残留",
+      "strength": "hard",
+      "pattern": "希望[^，。]{0,6}有所帮助|当然可以|以下是|如需|随时告诉我",
+      "fix": "删掉外壳，保留内容"
+    },
+    {
+      "id": "disclaimer",
+      "label": "知识免责",
+      "strength": "weak",
+      "pattern": "据我所知|截至目前|基于现有信息|由于资料有限|公开资料显示",
+      "fix": "说清来源，或删"
+    },
+    {
+      "id": "long_attribute",
+      "label": "长定语",
+      "strength": "weak",
+      "pattern": "的(?![、，。；：比是在])[^，。；、]{2,10}的(?![、，。；：比是在])[^，。；、]{2,10}的",
+      "fix": "拆成两句，或把其中一层改成动词"
+    },
+    {
+      "id": "jinxing_verb",
+      "label": "进行＋动词",
+      "strength": "hard",
+      "pattern": "进行[了]?(?:一次|进一步|全面|认真|深入)?[\\u4e00-\\u9fa5]{2}",
+      "fix": "直接用那个动词：进行调整→调整"
+    },
+    {
+      "id": "bei_stack",
+      "label": "被字句堆叠",
+      "strength": "weak",
+      "pattern": "被[^。；]{0,20}被",
+      "fix": "一句里最多一个「被」，其余改主动"
+    },
+    {
+      "id": "universal_background",
+      "label": "万能背景",
+      "strength": "hard",
+      "pattern": "随着[^，。；]{0,14}(?:发展|进步|普及|提升|深入|推进|加快)|在当今|近年来|在当前",
+      "fix": "删掉背景句，直接从具体事开始"
+    },
+    {
+      "id": "formula_close",
+      "label": "套话收尾",
+      "strength": "hard",
+      "pattern": "综上所述|总而言之|总的来说|由此可见|可见，",
+      "fix": "删掉，停在最后的事实上"
+    },
+    {
+      "id": "flat_verdict",
+      "label": "扁平裁决语",
+      "strength": "weak",
+      "pattern": "坦白说|说白了|归根结底|一言以蔽之|简而言之|无非是|不过是|究其原因",
+      "fix": "删掉裁决词，直接说事；一段里出现两次以上才改"
+    },
+    {
+      "id": "heading_decor",
+      "label": "装饰性标题",
+      "strength": "weak",
+      "pattern": "^#{1,6}\\s|^[一二三四五六七八九十]+、|^\\d+[.、]",
+      "fix": "叙事与书信删小标题；报告、教程、学术、新闻按结构要求保留",
+      "off": [
+        "tutorial",
+        "report",
+        "academic"
+      ]
+    },
+    {
+      "id": "preach",
+      "label": "对读者训示",
+      "strength": "weak",
+      "pattern": "别(?:拿|用|去|把|急着|再)|记住|一定要|你会发现|如果你|你要是|你得|你要|别忘|建议你|劝你|不妨|下次再看到|先问一句",
+      "fix": "改成陈述：把「你那台如果是 0，别拿 729 去试」写成「开关是 0 的机器我没试过」",
+      "off": [
+        "tutorial",
+        "letter",
+        "speech",
+        "marketing"
+      ],
+      "min_count": 1
+    },
+    {
+      "id": "signpost",
+      "label": "过渡铺垫句",
+      "strength": "weak",
+      "pattern": "还有个|另一种|更麻烦的是|更重要的是|值得注意的是|除此之外|另外，|顺便说",
+      "fix": "删掉铺垫，直接写那件事"
+    },
+    {
+      "id": "aphorism",
+      "label": "格言式收束",
+      "strength": "weak",
+      "pattern": "缺一不可|说到底|这才是|方为|才算|不过如此|如此而已|罢了|而已",
+      "fix": "换成一个具体结果，不写成道理"
+    },
+    {
+      "id": "contrast_def",
+      "label": "对举定义",
+      "strength": "weak",
+      "pattern": "不是[^。！？\\n]{1,18}，?是[^。！？\\n]{1,18}",
+      "fix": "两句拆开，前半写事实，后半写事实，不要对着定义",
+      "min_count": 2
+    },
+    {
+      "id": "pre_announce",
+      "label": "数量预告",
+      "strength": "weak",
+      "pattern": "(?:先说|接下来|下面|这里|主要有|一共有|拦|说|讲|谈|记|列|看)(?:三|两|四|五|几|若干)(?:件|点|个)(?:事|方法|步骤|问题|原因|方向|办法)|以下(?:几|三|两|四)",
+      "fix": "别先报数再列，直接从第一件事写起"
+    },
+    {
+      "id": "orphan_open",
+      "label": "段首悬空判断",
+      "strength": "weak",
+      "pattern": "^(?:值得注意的是|需要指出的是|不难发现|不难看出|更重要的是|换句话说|说白了|坦白说|说实话|我想说的是|先说在前面|先别急)[^。！？\\n]{0,40}[。！？]",
+      "multiline": true,
+      "min_count": 2,
+      "fix": "把这一段实际讨论的对象或动作放句首；弱信号按簇处理，单个命中不盲改",
+      "off": [
+        "tutorial",
+        "report",
+        "academic",
+        "news"
+      ]
+    },
+    {
+      "id": "empty_leadin",
+      "label": "空转句引列表",
+      "strength": "weak",
+      "pattern": "^(?:这里有|下面是|主要有|主要包括|可以分为|分为以下几|包括以下几|以下几点|以下几个)[^\\n。]{0,24}[：:]",
+      "multiline": true,
+      "fix": "直接进入第一项，或把冒号前改成完整判断；教程与报告按功能保留",
+      "off": [
+        "tutorial",
+        "report",
+        "academic"
+      ]
+    },
+    {
+      "id": "personified_metaphor",
+      "label": "拟人化喻体",
+      "strength": "weak",
+      "pattern": "像(?:一位|一个)?(?:智慧|永不|理想|专业|高效|可靠|沉默|忠诚|忠实)[^，。；\\n]{0,10}(?:导师|助手|审查员|顾问|管家|老师|专家|伙伴|眼睛|手臂)",
+      "fix": "删掉喻体，直接说它做了什么；只有能解释职责或状态时才保留",
+      "skip_in_quotes": true
+    },
+    {
+      "id": "process_leak",
+      "label": "过程痕迹泄漏",
+      "strength": "hard",
+      "pattern": "<(?:thinking|think|reasoning)|</?(?:thinking|think|reasoning)>|##\\s*(?:Plan|Thought Process|Reasoning|思考过程|推理过程)|【(?:思考|推理)】",
+      "fix": "删除生成过程标签；需要保留推理时另存旁车文件，不进正文",
+      "skip_in_quotes": true
+    }
+  ]
+}

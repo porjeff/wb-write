@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "updated_at": "2026-11-13T19:18:14",
+  "detector": {
+    "calibrated_at": "2026-11-13T19:17:47",
+    "fingerprint": {
+      "n": 6,
+      "mean_risk": 0.3333,
+      "mean_conf": 0.4533
+    },
+    "drift_note": ""
+  },
+  "thresholds": {
+    "risk_pass": 0.2,
+    "conf_pass": 0.2,
+    "conf_border": 0.4,
+    "accept_min_gain": 0.04
+  },
+  "operators": [
+    {
+      "id": "strip_abstract",
+      "name": "删抽象升华句",
+      "desc": "删除含 折射/本质/不仅…更是/意味着/说明/由此可见/背后/彰显/体现 等升华标记的句子",
+      "loss": "low",
+      "prior": 0.5,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "e19/e26：加一句折射出 → conf 98.5%；删掉即回落"
+    },
+    {
+      "id": "drop_tail_sentence",
+      "name": "删段末一句",
+      "desc": "删除该段最后一句（金句、总结、议论常在此）",
+      "loss": "low",
+      "prior": 0.45,
+      "trials": 1,
+      "wins": 1,
+      "delta_risk": 0.0,
+      "delta_conf": -0.0185,
+      "enabled": true,
+      "basis": "e35/v10：只删结尾金句，33.3% → 0%"
+    },
+    {
+      "id": "drop_paragraph",
+      "name": "整段删除",
+      "desc": "删除整个段落（信息损失最大，作为兜底手段）",
+      "loss": "high",
+      "prior": 0.4,
+      "trials": 1,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0117,
+      "enabled": true,
+      "basis": "e58：删掉 610 字主体后 405 字版本仍 0%"
+    },
+    {
+      "id": "cut_tail_40",
+      "name": "删段尾 40%",
+      "desc": "按句边界删除该段后 40% 的句子",
+      "loss": "medium",
+      "prior": 0.35,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "e44：截断到 306 字仍过，172 字才挂"
+    },
+    {
+      "id": "strip_enum",
+      "name": "打散枚举",
+      "desc": "去掉 第一/第二/第三、首先/其次/此外、一是/二是 等编号词并把该句拆散",
+      "loss": "low",
+      "prior": 0.3,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "v6：三点列举拆散后 78.8% → 46.2%"
+    },
+    {
+      "id": "drop_longest_sentence",
+      "name": "删最长句",
+      "desc": "删除该段中最长的一句话（长句常承载铺陈与解释）",
+      "loss": "medium",
+      "prior": 0.25,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "e29：句长本身不决定判定，但长句多含解释性内容"
+    },
+    {
+      "id": "drop_head_sentence",
+      "name": "删段首一句",
+      "desc": "删除该段第一句（常是过渡或铺垫）",
+      "loss": "medium",
+      "prior": 0.2,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "e52：删开头铺垫段不改判定，故先验偏低"
+    },
+    {
+      "id": "move_to_end",
+      "name": "段落移到末尾",
+      "desc": "把该段移到全文末尾（改变信息落点顺序）",
+      "loss": "low",
+      "prior": 0.12,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "e58：倒序 C+B+A 反而 51% 挂，顺序敏感但方向不明"
+    },
+    {
+      "id": "split_long_sentence",
+      "name": "长句断句",
+      "desc": "把含 3 个以上逗号的长句在最后一个逗号处断成两句",
+      "loss": "none",
+      "prior": 0.08,
+      "trials": 0,
+      "wins": 0,
+      "delta_risk": 0.0,
+      "delta_conf": 0.0,
+      "enabled": true,
+      "basis": "e29/e36：纯形态改动实测无差别"
+    },
+    {
+      "id": "semantic_rewrite_whole",
+      "name": "整篇重写",
+      "desc": "按诊断整体重写一版",
+      "loss": "medium",
+      "prior": 0.55,
+      "trials": 1,
+      "wins": 1,
+      "delta_risk": 0.0,
+      "delta_conf": -0.1018,
+      "enabled": true,
+      "basis": "人工/模型语义改写，非机械删除"
+    },
+    {
+      "id": "pov_shift",
+      "name": "视角外移",
+      "desc": "把\"我执行流程\"改成\"别人在执行、我在看\"。事件与措辞不变，只换行动主体。",
+      "loss": "low",
+      "prior": 0.6,
+      "trials": 2,
+      "wins": 1,
+      "delta_risk": -0.29,
+      "delta_conf": -0.096,
+      "enabled": true,
+      "basis": "e74/e75：L4 我执行→他执行 100%→71%；反向 L1 换执行者 0%→40%。方向确认但不单独足够"
+    },
+    {
+      "id": "flow_compress",
+      "name": "流程压缩",
+      "desc": "把完整的问答链/办事步骤（问→答→再问→再答）压成一句结果陈述，例如\"对方说要去店里办\"",
+      "loss": "medium",
+      "prior": 0.65,
+      "trials": 1,
+      "wins": 1,
+      "delta_risk": -0.71,
+      "delta_conf": -0.017,
+      "enabled": true,
+      "basis": "e75：旁观态下再压流程 71%→0%；单用压流程未单独测"
+    },
+    {
+      "id": "split_sentences",
+      "name": "拆句成段",
+      "desc": "把长段按句号拆成一串独立短段，形成\"长段+一串短句段\"的节奏",
+      "loss": "none",
+      "prior": 0.35,
+      "trials": 2,
+      "wins": 1,
+      "delta_risk": -0.57,
+      "delta_conf": -0.034,
+      "enabled": true,
+      "basis": "e71/e75：L4 拆句成段 100%→43%（风险减半，但单用不够归零）；反向 L1 合并大段 0%→39%"
+    },
+    {
+      "id": "span_to_scene",
+      "name": "压成单场景",
+      "desc": "把跨越多年的时间线砍成一天/一个场景；早年经历只允许通过一句对话带出，不写概述句",
+      "loss": "high",
+      "prior": 0.75,
+      "trials": 1,
+      "wins": 1,
+      "delta_risk": -1.0,
+      "delta_conf": -0.5,
+      "enabled": true,
+      "basis": "W1 编年体（20年跨度，时间锚点 0.81/百字、概述 12%）疑似AI 100% → W2 单场景（一个下午，0.00/0%，概述 0%）人工 100%；同题材、同人物、细节八成重合，唯一变量是叙述跨度"
+    }
+  ]
+}

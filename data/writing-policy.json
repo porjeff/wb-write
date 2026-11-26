@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "version": "4.7.0",
+  "min_independent_docs": 3,
+  "feedback_max_age_days": 180,
+  "rule": "Only explicit user feedback plus fidelity verification may teach preferences. Count independent document IDs, scope by author and genre, and reopen any contradicted preference for review.",
+  "samples": "Store descriptive numeric metrics and content hashes only, never source text or file paths. Samples describe voice, not authorship.",
+  "humanizer_checklist": {
+    "rule": "Run the 32-pattern checklist before submitting; clear hard hits and treat weak signals as clusters, not single triggers.",
+    "source": "blader/humanizer + stop-slop + 2026-11-25 GitHub/forum research",
+    "data": "data/humanizer-checklist.json",
+    "hard_defect_at": 8
+  },
+  "delivery_gate": {
+    "rule": "No delivery claim without a same-version real detection result whose sha256 and character count match the final text and whose risk is within threshold.",
+    "minimum_submission_chars": 700,
+    "short_text_note": "Results below 600 characters are observations only; do not use them to judge a rule or a draft.",
+    "structure": "Digression thresholds in style-rules.json pass_gate decide whether a draft is worth submitting, not whether it may be delivered.",
+    "on_fail": "Revise in the documented search order; never fabricate a result, reuse an older result, or call an unverified draft passed."
+  },
+  "quality_gate": {
+    "rule": "A draft must clear the hard-defect check before it is submitted for detection.",
+    "scope": "Filler phrases, consecutive abstraction without concrete anchors, duplicate adjacent paragraphs, sentence-length runaway.",
+    "not": "Not a quality score. Passing it does not mean the piece is good, and one warning does not mean it is bad."
+  },
+  "variant_sampling": {
+    "rule": "Generate three structurally different versions of the same topic, clear each through the quality gate, submit all three, and deliver only a version whose same-version risk is within threshold.",
+    "reason": "Single-version hit rate is low and edits are not monotonic; more rounds on one draft do not converge.",
+    "on_all_fail": "Change topic or material rather than grinding the same draft."
+  },
+  "priority": [
+    "current_user_request",
+    "factual_fidelity",
+    "genre_function",
+    "active_author_preferences",
+    "general_style_guidance",
+    "optional_detector_observations"
+  ],
+  "learning_boundary": "Local experience retrieval; no autonomous web crawling, no weight training, no background scheduling, no invented endorsements.",
+  "iterative_pipeline": {
+    "rule": "Revise in small steps of 3-5 targeted edits, re-score each round, keep only improvements, revert regressions, and stop when no fixes remain.",
+    "default_rounds": 3,
+    "separation": "Internal quality score and detector risk are independent; neither substitutes for the other."
+  },
+  "cross_validation": {
+    "rule": "规则先经多证据域交叉验证才落库；单一来源、同一语料多次转述、社区流传均未采纳。",
+    "gate": "任何被写成硬规则的信号必须在本地样本上零漏判零误伤；漏判即降为审查提示。",
+    "source": "定位验证/跨文体-v4.7/evidence-ledger-20261125.md"
+  },
+  "cross_model": {
+    "rule": "同一 brief 的多模型版本先统一措辞层硬项，再按真实 risk 选版；不把模型差异写成内容层规则。",
+    "report": "只报告样本量、risk 方差、conf 方差和同版一致性；不承诺稳定过检。",
+    "delivery_gate": "交付仍走 pass_gate：同版 sha256 与 submitted_chars 一致，risk 达阈值。",
+    "diagnostic_exception": "检测实验可送检 preflight=REVISE 的诊断样本，但必须标 diagnostic，不计入交付或成功样本。"
+  },
+  "multi_candidate": {
+    "rule": "同一 brief 先生成 3 个候选，逐版实测后选最低风险版；高风险时扩到 5-8 个。单稿反复改字不作为默认路径。",
+    "selection": "python scripts/screen.py 候选1.md 候选2.md 候选3.md --out best.md",
+    "record": "screen.py 输出 best.md.selection.json，含最优稿 sha256、候选数、达标数与逐版摘要。",
+    "delivery": "交付仍必须过 pass_gate：同版 sha256、chars 与检测记录一致。",
+    "limitation": "历史样本估计显示 N=8 期望最小 risk 0.2468，不是通过保证；候选之间越不独立，收益越小。",
+    "independence": "先跑 candidates.py 生成结构方向不同的候选，再用 screen.py --diversity 查词面/段首/形态；换皮稿不计入 N。",
+    "escalation": "3 候选无达标扩到 5；5 候选仍无达标扩到 8。8 候选仍无达标不得改字硬凑，应换题材或如实不交付。",
+    "tools": [
+      "python scripts/candidates.py --topic ... --genre ... --n 8 --out-dir dir",
+      "python scripts/screen.py draft-*.txt --diversity --rep 1 --out best.txt",
+      "python scripts/make_proof.py best.txt",
+      "python scripts/pass_gate.py best.txt --proof-dir . --name best"
+    ],
+    "local_prefilter": "API 有限时先跑 local_score.py 或 screen.py --local-only；本地分只决定送检顺序。",
+    "api_budget": {
+      "minimum": 2,
+      "tight": 2,
+      "normal": 5,
+      "full": "全送",
+      "note": "八候选实测预算 2 命中唯一可交付稿，预算 1 漏掉；skipped 候选不得交付。"
+    }
+  },
+  "human_standard": {
+    "principle": "写前先核信息链，不靠文风形式；细节从事件里长出来。",
+    "before_writing": [
+      "列出可逐项核对的时间、数量、顺序、失败与修正",
+      "没有可核对链条就换题材，不在布景描写上补细节"
+    ],
+    "while_writing": [
+      "每处细节问：删掉它事件是否少一环",
+      "让事件自己推进，不站到事件外面布景"
+    ],
+    "do_not": [
+      "为命中正则改句子",
+      "加引号/语气词/换人称/调句长/堆数字",
+      "把 scene --strict 达标当成写作目标"
+    ],
+    "evidence": "定位验证/小说第一章-停针/人写感标准.md"
+  }
+}
